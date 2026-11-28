@@ -1,0 +1,53 @@
+---
+title: "Aerowinx PSX"
+description: Connect your hardware to the Aerowinx Precision Simulator (Boeing 747-400)
+---
+
+# Aerowinx PSX
+
+SPAD.neXt can connect to the **Aerowinx Precision Simulator (PSX)** and operate the Boeing 747-400 with your hardware: switches, knobs, push buttons, keys, lamps, displays and CDUs.
+
+SPAD.neXt uses the network interface of PSX, called the main server. You do not have to install anything into PSX, but its main server has to be started. See [Setup and settings](./setup.mdx).
+
+## What you can do
+
+- **Read values.** Every value PSX offers can be used in events, conditions, displays and gauges.
+- **Operate controls.** Switches, knobs, push buttons, levers and the CDU keyboard can be driven from your devices.
+- **Light lamps.** The lamps of the cockpit are available as simple on/off values. The lamp test of PSX is available too.
+- **Dim lights.** The brightness of lamps and panel lights is available in percent, so a device with a dimmable LED can follow PSX.
+- **Use hardware CDUs.** The three CDUs of PSX (left, center, right) can be shown on a hardware CDU. See [CDU](./cdu.mdx).
+
+How the values are named and how they behave is described in [Values, switches and lamps](./values-and-controls.mdx).
+
+## One aircraft, one assignment list
+
+PSX simulates one aircraft. SPAD.neXt shows it as **Boeing 747-400**, where it shows the aircraft for a flight simulator, and it switches to the profile you assigned to it.
+
+PSX has its own list of assignments, separate from the flight simulators. In the dialog where you assign aircraft to a profile it appears as the simulation **PSX**, as soon as SPAD.neXt has connected to PSX once.
+
+## Flight events
+
+| Event | When |
+|---|---|
+| **FLIGHT_STARTED** | SPAD.neXt has connected to PSX and PSX has finished loading its situation. Also each time you load another situation in PSX. |
+| **FLIGHT_ENDED** | The connection to PSX is lost, for example because you closed PSX. Also each time PSX starts loading another situation (FLIGHT_STARTED follows when it has finished). |
+
+:::note
+**FLIGHT_STARTED and automatic profile switching.** When SPAD.neXt connects, it raises FLIGHT_STARTED and switches to the profile of the Boeing 747-400 at about the same moment. FLIGHT_STARTED has then usually already run in the profile that was active before. For actions that should run when the profile of the aircraft starts, use the event **PROFILE_LOADED** or **AIRCRAFT_CHANGED** in that profile.
+:::
+
+## Limits
+
+:::warning
+**PSX together with another simulation is not supported.** SPAD.neXt has one list of aircraft assignments for the simulation that is active. If you run PSX together with another simulation, for example MSFS as the visual system, the simulation that connected last decides which assignments are used. Use PSX on its own with SPAD.neXt.
+:::
+
+- PSX is the only aircraft PSX has, so there is only one entry in the assignment list.
+- Text values of PSX can be read, but not written. See [Values, switches and lamps](./values-and-controls.mdx#text-values).
+- SPAD.neXt is made for the current version of PSX (10.195 was used for testing). With an older version, some values may not exist. Controls bound to such a value do nothing.
+
+## Pages
+
+- [Setup and settings](./setup.mdx): start the main server in PSX, switch on PSX support in SPAD.neXt, use a second PC or a router, check the connection.
+- [Values, switches and lamps](./values-and-controls.mdx): how to find values and how push buttons, knobs, lamps, brightness and radio frequencies behave.
+- [CDU](./cdu.mdx): use a hardware CDU with PSX.
