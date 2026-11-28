@@ -81,14 +81,14 @@ In the texts below, \{host\} stands for the computer you entered and \{port\} fo
 |---|---|
 | connected, PSX 10.195 | Nothing. Everything works. The number is the version of PSX. |
 | connected, PSX is loading a situation | Wait. PSX is loading a situation. SPAD.neXt continues by itself when PSX is ready. |
-| PSX not running on \{host\}, or its main server is not started | Start PSX and start its main server (**Instructor > Network**). Check that the port is the same in PSX and in SPAD.neXt. |
-| computer "\{host\}" not found | Check the name in **Settings > Simulations**. Try the IP address of the computer instead of its name. |
-| no answer from computer \{host\} | Is the computer switched on? Does its firewall allow port \{port\}? |
-| \{host\}:\{port\} answers, but it is not PSX | Check the port. PSX uses 10747, a PSX router often 10748. Another program, or another port of PSX, answers on the port you entered. |
-| connected to \{host\}:\{port\}, waiting for PSX (router without PSX?) | SPAD.neXt is connected, but nothing from PSX has arrived yet. If you use a router, PSX is probably not connected to it. Start PSX. SPAD.neXt continues by itself. |
-| not connected to \{host\}:\{port\} (first attempt still running) | Wait a few seconds. This is shown only until the first connection attempt has finished. |
+| PSX or its main server is not running: \{host\} | Start PSX and start its main server (**Instructor > Network**). Check that the port is the same in PSX and in SPAD.neXt. |
+| computer not found: "\{host\}" | Check the name in **Settings > Simulations**. Try the IP address of the computer instead of its name. |
+| no answer from computer: \{host\} | Is the computer switched on? Does its firewall allow port \{port\}? |
+| a program answers, but it is not PSX: \{host\}:\{port\} | Check the port. PSX uses 10747, a PSX router often 10748. Another program, or another port of PSX, answers on the port you entered. |
+| waiting for PSX (router without PSX?): \{host\}:\{port\} | SPAD.neXt is connected, but nothing from PSX has arrived yet. If you use a router, PSX is probably not connected to it. Start PSX. SPAD.neXt continues by itself. |
+| not connected to \{host\}:\{port\} | Wait a few seconds. This is shown only until the first connection attempt has finished. |
 
-The status bar of SPAD.neXt also shows **Aerowinx PSX:** with the same text, in one line. It appears once when the cause changes, for example when SPAD.neXt starts and PSX cannot be reached, and not on every new attempt.
+On the Status page the computer name is on a second line, and the **Information** column next to it repeats what to do. The status bar of SPAD.neXt shows **Aerowinx PSX:** with the same message in one line. It appears once when the cause changes, for example when SPAD.neXt starts and PSX cannot be reached, and not on every new attempt.
 
 :::note
 The Status page shows the state at the moment you open it. Close it and open it again to refresh it.
