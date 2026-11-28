@@ -1,18 +1,16 @@
 name: Build Check
 
-# Runs on every PR, including ones from forks (Decap's `open_authoring`
+# Runs on PRs targeting preview or main, including ones from forks (Decap's `open_authoring`
 # workflow opens forked PRs for editors without write access). Uses the
 # default, restricted, read-only GITHUB_TOKEN and never checks out anything
 # beyond the PR's own code - safe to run untrusted content.
 #
-# Configure this as a required status check on `main` in the repo's branch
-# protection settings (Settings -> Branches -> Branch protection rules) so
-# it actually gates merges, including the auto-merge workflow
-# (auto-merge.yml), which waits for this workflow's conclusion.
+# The branch rules for `preview` and `main` require the build job. The
+# auto-merge workflow also waits for this workflow's conclusion.
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, preview]
     # `ready_for_review` is not one of the default types (opened, synchronize,
     # reopened) - without it, the one push that actually matters (draft ->
     # ready) wouldn't trigger this workflow at all.
