@@ -72,6 +72,19 @@ const config: Config = {
     ],
   ],
 
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        docsRouteBasePath: '/',
+        indexBlog: false,
+        indexPages: false,
+        language: ['en'],
+        hashed: true,
+      },
+    ],
+  ],
+
   themeConfig: {
     // Used as og:image/twitter:image (Discord, Slack, etc. link previews)
     image: 'img/spad-social-card.jpg',
