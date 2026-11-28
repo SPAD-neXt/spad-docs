@@ -30,10 +30,10 @@ PSX has its own list of assignments, separate from the flight simulators. In the
 | Event | When |
 |---|---|
 | **FLIGHT_STARTED** | SPAD.neXt has connected to PSX and PSX has finished loading its situation. Also each time you load another situation in PSX. |
-| **FLIGHT_ENDED** | The connection to PSX is lost, for example because you closed PSX. |
+| **FLIGHT_ENDED** | The connection to PSX is lost, for example because you closed PSX. Also each time PSX starts loading another situation (FLIGHT_STARTED follows when it has finished). |
 
 :::note
-**FLIGHT_STARTED and automatic profile switching.** When SPAD.neXt connects, it raises FLIGHT_STARTED and switches to the profile of the Boeing 747-400 at about the same moment. FLIGHT_STARTED has then usually already run in the profile that was active before. For actions that should run when the profile of the aircraft starts, use the event **Profile loaded** or **Aircraft changed** in that profile.
+**FLIGHT_STARTED and automatic profile switching.** When SPAD.neXt connects, it raises FLIGHT_STARTED and switches to the profile of the Boeing 747-400 at about the same moment. FLIGHT_STARTED has then usually already run in the profile that was active before. For actions that should run when the profile of the aircraft starts, use the event **PROFILE_LOADED** or **AIRCRAFT_CHANGED** in that profile.
 :::
 
 ## Limits
