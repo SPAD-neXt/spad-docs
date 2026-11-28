@@ -32,7 +32,7 @@ Open **Settings** in SPAD.neXt and go to the group **Simulations**.
 | **Aerowinx PSX: Computer** | 127.0.0.1 | Name or IP address of the computer PSX runs on. 127.0.0.1 is the computer SPAD.neXt runs on. It can also be the computer of a PSX router. |
 | **Aerowinx PSX: Port** | 10747 | The port of the PSX main server, as set on the Network page of PSX. A PSX router has its own port, often 10748. |
 
-{/* TODO screenshot: the three PSX settings in Settings > Simulations. To be made by the operator. */}
+![The PSX settings in Settings > Simulations: Aerowinx PSX Support, Computer and Port](/img/psx/psx-settings.png)
 
 :::warning
 Restart SPAD.neXt after you changed one of these settings. They are read when SPAD.neXt starts.
@@ -64,7 +64,7 @@ Some routers hold back writes for a while after a new program has connected, for
 :::
 
 :::note
-If PSX stops while SPAD.neXt is connected through a router, SPAD.neXt keeps showing **connected**. The router stays connected, so SPAD.neXt cannot tell. Values stop changing until PSX is back. Then everything refreshes by itself, and you do not have to do anything.
+If PSX stops while SPAD.neXt is connected through a router, SPAD.neXt keeps showing **connected**. The router stays connected, so SPAD.neXt cannot tell. Values stop changing, and the CDUs keep showing their last page, until PSX is back. Then everything refreshes by itself, and you do not have to do anything.
 :::
 
 ## 3. Check the connection
@@ -73,7 +73,11 @@ The order in which you start PSX and SPAD.neXt does not matter. SPAD.neXt tries 
 
 Open **Settings** and go to the **Status** page. It shows **Aerowinx PSX**, with a text in the column **Status** and, if there is something to do, advice in the column **Information**.
 
-{/* TODO screenshot: the Status page with the Aerowinx PSX row, once connected and once with a failed connection. To be made by the operator. */}
+![The Aerowinx PSX row on the Status page when connected](/img/psx/psx-status-connected.png)
+
+![The Aerowinx PSX row on the Status page when PSX is not running: the cause, the computer and what to do](/img/psx/psx-status-not-running.png)
+
+![The same message in the status bar](/img/psx/psx-statusbar-not-running.png)
 
 In the texts below, \{host\} stands for the computer you entered and \{port\} for the port. SPAD.neXt shows the real name and number there.
 
