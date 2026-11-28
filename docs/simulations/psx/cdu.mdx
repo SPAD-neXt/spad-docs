@@ -1,0 +1,56 @@
+---
+title: "CDU"
+description: Use a hardware CDU with the three CDUs of PSX
+sidebar_position: 3
+---
+
+# CDU
+
+PSX has three CDUs: **left**, **center** and **right**. SPAD.neXt can show each of them on a hardware CDU, and it can send the keys of the hardware CDU to PSX.
+
+## Screen
+
+The screen of a PSX CDU is shown on a hardware CDU in the same way as the screens of other aircraft. It has 14 rows of 24 characters. SPAD.neXt shows what PSX shows, on whichever page it is: the FMC pages, the scratchpad and the messages.
+
+- PSX draws the CDU in green. SPAD.neXt does the same, so you do not see other colours.
+- Large and small characters, and the special characters of PSX (degree sign, arrows, box), are passed on. How they look depends on the font of your CDU.
+- Each CDU of your devices (left, right, center) shows the CDU with the same name in PSX.
+
+{/* TODO screenshot: a hardware CDU, or the CDU gauge, with a PSX page. To be made by the operator. */}
+
+:::note
+**The screen stays blank** while SPAD.neXt is not connected to PSX, while PSX is loading a situation, and while the CDU has no power in PSX. PSX blanks a CDU for a moment when you change the page or enter something, and when the aircraft is not powered. A blank screen on your device can therefore also be what PSX shows. A CDU needs about 17 seconds after the power comes back before it shows its page again.
+:::
+
+## Keys
+
+You have two ways to send a key to PSX:
+
+- **The action "Send CDU Key"** of a CDU device. It presses the key once.
+- **The key parts of PSX**, for example `PSX:KeybCduL@KeyA` for the A key of the left CDU. Use them when a profile reacts to a button press itself. They are listed in the data browser under the panel of the CDU.
+
+Digits, letters, the function keys, the line select keys, the SP, DEL and / keys, CLR and EXEC are available. A key that the 747-400 CDU does not have, for example a key of another aircraft, is ignored.
+
+As with all push buttons, a key press is a short pulse (see [Push buttons and keys](./values-and-controls.mdx#push-buttons-and-keys)). Exceptions are **CLR** and **ATC**. With the part, they stay pressed until you write 0. Held for a second, CLR clears the whole scratchpad. With "Send CDU Key", CLR and ATC are released after a short time. This clears one character, and never the whole scratchpad.
+
+## Lamps and brightness
+
+The lamps of a CDU (EXEC, MSG, OFST, FAIL and DSPY) are available as lamp values, for example `PSX:LightsCduL@LampExec`. They also come on during the lamp test of PSX. SPAD.neXt also passes them to the lamp variables a hardware CDU uses, so profiles made for other aircraft work with PSX. On the hardware CDU, the DSPY lamp is the one named CALL.
+
+Brightness is not set automatically. Bind it in your profile, with the values of PSX in percent:
+
+| What | Value |
+|---|---|
+| Screen brightness | `PSX:BrtCduL@Percent` (L), and the same for C and R |
+| Lamp brightness | `PSX:MdtVoltages@BrightnessDimK2b` for the left CDU, `…K4a` for the center CDU, `…K6a` for the right CDU |
+| Key backlight | `PSX:LtVoltages@BrightnessAcpXpdrCduL` for the left CDU, `…BrightnessCduCR` for the center and the right CDU |
+
+Whether a CDU has power is available as `PSX:PowerBits@CduLPowered`, `@CduCPowered` and `@CduRPowered`.
+
+## What to do if the screen stays blank
+
+| Check | What to do |
+|---|---|
+| Is SPAD.neXt connected to PSX? | Open **Settings > Status**. See [Check the connection](./setup.mdx#3-check-the-connection). |
+| Has PSX finished loading its situation? | Wait until the status shows **connected, PSX** and the version. |
+| Does the CDU have power in PSX? | The screen of PSX is dark too, if the aircraft is not powered. Power it up and wait about 17 seconds. |
