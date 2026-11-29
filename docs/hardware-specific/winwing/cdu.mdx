@@ -25,35 +25,28 @@ The CDU shows the CDU of the aircraft. Which aircraft are supported and what the
 
 ## Which CDU of the aircraft is shown
 
-The easiest way is a reference snippet. It puts a start page on the CDU where you choose the CDU of the aircraft:
+The easiest way is a reference snippet. It puts a start page on the device where you choose the CDU of the aircraft
+with the line select keys:
 
 | Snippet | For |
 | --- | --- |
-| #13161 "Reference Snippet MCDU" | Airbus MCDU |
-| #13165 "Reference Implmentation BOEING CDU" | PFP3N, PFP4, PFP7 |
+| #13165 | PFP3N, PFP4, PFP7 |
+| #13161 | Airbus MCDU |
 
-Download the snippet for your device from the online snippets in SPAD.neXt. After that the CDU starts with the page
-**SPAD Menu**:
+Download the snippet for your device from the online snippets in SPAD.neXt. On the start page **SPAD Menu**:
 
-* **Select CDU 0 (Left)**, **Select CDU 1 (Right)** and **Select CDU 2 (Center)** are on the line select keys
-  L1, L2 and L3. Press a key to show that CDU of the aircraft. A CDU that the aircraft does not have is greyed out.
-* **System Status** is on line select key R6. It shows whether the left and right CDU are available, the CPU load,
-  the CPU load of SPAD.neXt and the aircraft. R6 or the first function key (DIR on the MCDU, INIT REF on the PFP) goes
-  back to the SPAD Menu.
-
-To come back to the SPAD Menu from a CDU of the aircraft, hold a key for a long press:
-
-| CDU | Key |
+| Key | Shows |
 | --- | --- |
-| Airbus MCDU | The key without a label right of DATA in the top row (`BTN_B16`) |
-| PFP3N, PFP4, PFP7 | MENU (`BTN_B5`) |
+| `L1` | Left CDU (captain) |
+| `L2` | Right CDU (first officer) |
+| `L3` | Center CDU |
+| `R6` | **System Status**: whether the left and right CDU of the aircraft are available, CPU load, SPAD.neXt CPU load and the aircraft. `R6` again, or the first function key (DIR on the MCDU, INIT REF on the PFP), goes back |
 
-On the SPAD Menu and the System Status page the CDU shows your own pages, not a CDU of the aircraft.
+A CDU that the aircraft does not have, or that is not available yet, is shown greyed out. To come back to the start
+page from a CDU, hold the **MENU** key (`BTN_B5`) on the PFP, or the empty key right of **DATA** (top row, `BTN_B16`)
+on the MCDU.
 
-### For your own programming
-
-The device variable `DEVICE:CMCDU_CDUINDEX` selects the CDU of the aircraft that the device shows. The snippets set it
-for you.
+For your own programming, the device variable `DEVICE:CMCDU_CDUINDEX` selects the CDU that the device shows:
 
 | Value | CDU |
 | --- | --- |
