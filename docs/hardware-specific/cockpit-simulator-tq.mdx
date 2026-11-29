@@ -1,0 +1,149 @@
+---
+description: Set up and program the Cockpit-Simulator 737 throttle quadrant (TQ) and the FireProtect 737 panel
+title: "Cockpit-Simulator 737 TQ & FireProtect"
+sidebar_position: 3
+---
+
+# Cockpit-Simulator 737 TQ & FireProtect
+
+SPAD.neXt supports the motorised Boeing 737 throttle quadrants of Cockpit-Simulator and the FireProtect 737 panel:
+
+* CS 737X TQ-1
+* CS 737X TQ-2
+* CS 737M TQ (737 MAX)
+* FireProtect 737
+
+:::danger
+The TQ and the FireProtect panel are complete edition features.
+:::
+
+## Connecting
+
+* Connect the **TQ** with USB. SPAD.neXt detects the model by itself.
+* The **FireProtect** panel has no USB port. Connect it to the TQ with the chain cable; SPAD.neXt finds it through the
+  TQ.
+* In the SPAD.neXt settings, turn on **Enable Cockpit-Simulator Support**. **Boeing TQ** and **Boeing Fire
+  Protection** are on by default; turn one off if SPAD.neXt should not use that device.
+* Restart SPAD.neXt. The devices appear as **CS TQ** and **CS FIREPROTECT**.
+
+If the FireProtect panel is unplugged from the chain, its page shows "not connected". When you plug it in again,
+SPAD.neXt connects it again and sends the position of all its switches to your programming.
+
+## Inputs
+
+All buttons, switches and levers can be programmed like any other device in SPAD.neXt.
+
+### Levers
+
+The thrust levers, the speedbrake lever, the reverse levers and the flap lever are **axes**. Calibrate each of them
+once with the normal SPAD.neXt axis calibration, then assign them like a joystick axis.
+
+| Axis | Lever |
+| --- | --- |
+| `A_FORWARD1`, `A_FORWARD2` | Thrust lever 1 / 2 |
+| `A_SPEEDBRAKE` | Speedbrake lever |
+| `A_REVERSE1`, `A_REVERSE2` | Reverse thrust lever 1 / 2 |
+| `A_FLAPS` | Flap lever |
+
+:::tip
+The flap lever is an axis, not a switch. To set the flaps to a position, give each detent its own range in the axis
+programming.
+:::
+
+### Trim wheel
+
+`E_TRIMWHEEL` works like a rotary encoder: turning toward **nose down** raises *clockwise* events, toward **nose up**
+raises *counter-clockwise* events.
+
+### Buttons and switches
+
+| Name | What it is |
+| --- | --- |
+| `I_ATDIS1`, `I_ATDIS2` | Autothrottle disconnect buttons |
+| `I_TOGA1`, `I_TOGA2` | TO/GA buttons |
+| `I_HORNCUTOUT` | Horn cutout button |
+| `R_STARTLEVER1`, `R_STARTLEVER2` | Engine start levers: positions **CUTOFF** and **IDLE** |
+| `I_PARKBRAKE` | Parking brake lever pulled |
+| `I_STABTRIM_L`, `I_STABTRIM_R` | Stab trim cutout switches: **on** = NORMAL, **off** = CUTOUT. On the 737 NG they are MAIN ELECT and AUTOPILOT, on the 737 MAX PRI and B/U |
+| `I_SPEEDBRAKE_ARMED` | Speedbrake lever in the ARMED position |
+| `I_SPEEDBRAKE_LIFTED` | Speedbrake lever lifted |
+| `I_REVERSE1_IDLE`, `I_REVERSE2_IDLE` | Reverse lever at or beyond the reverse idle detent |
+| `I_MOTOR_FORWARD1_DISABLED`, `I_MOTOR_FORWARD2_DISABLED`, `I_MOTOR_SPEEDBRAKE_DISABLED`, `I_MOTOR_TRIMWHEEL_DISABLED` | **on** when the TQ has switched a motor off because the lever or wheel was held against it (see [Motors](#motors)) |
+
+FireProtect:
+
+| Name | What it is |
+| --- | --- |
+| `I_ENG1_HANDLE_IN`, `_UP`, `_LEFT`, `_RIGHT` | Engine 1 fire handle: pushed in, pulled up, turned left, turned right |
+| `I_APU_HANDLE_…`, `I_ENG2_HANDLE_…` | The same for the APU and engine 2 fire handles |
+| `I_BELLCUTOUT` | Bell cutout button |
+| `R_OVHTDET1`, `R_OVHTDET2` | OVHT DET switches: **NORMAL**, **A**, **B** |
+| `R_TEST` | Test switch: **CENTER**, **FAULT_INOP**, **OVHT_FIRE** |
+| `R_EXTTEST` | Extinguisher test switch: **CENTER**, **1**, **2** |
+
+## Lights
+
+Lights are programmed like the lights of any other device.
+
+| Device | Lights |
+| --- | --- |
+| TQ | `L_PARKBRAKE` (parking brake warning), `L_ENG1_FIRE`, `L_ENG2_FIRE` (fire lights in the start levers; not on the TQ-1) |
+| FireProtect | `L_WHEELWELL`, `L_FAULT`, `L_APU_DET_INOP`, `L_ENG1_OVERHEAT`, `L_ENG2_OVERHEAT`, `L_APU_BOTTLE_DISCHARGED`, `L_L_BOTTLE_DISCHARGED`, `L_R_BOTTLE_DISCHARGED`, `L_EXTTEST_L`, `L_EXTTEST_APU`, `L_EXTTEST_R`, `L_ENG1_HANDLE`, `L_APU_HANDLE`, `L_ENG2_HANDLE` (lights in the fire handles) |
+| FireProtect | `L_ENG1_HANDLE_UNLOCK`, `L_APU_HANDLE_UNLOCK`, `L_ENG2_HANDLE_UNLOCK`: when **on**, the fire handle is unlocked and can be pulled |
+
+### Brightness and power
+
+Both devices follow the SPAD.neXt virtual power. With power off, all lights are dark, the fire handles are locked and
+all motors are off.
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:CS_TQ_PANEL_BRIGHTNESS`, `LOCAL:CS_FIRE_PANEL_BRIGHTNESS` | 0–255 | Panel lighting (backlight of the labels) |
+| `LOCAL:CS_TQ_LIGHT_BRIGHTNESS`, `LOCAL:CS_FIRE_LIGHT_BRIGHTNESS` | 0–255 | Brightness of the lights |
+
+The brightness used with power on and power off can also be set in the SPAD.neXt settings under **Boeing TQ** and
+**Boeing Fire Protection**.
+
+## Motors
+
+The TQ moves the thrust levers, the speedbrake lever and the trim wheel by itself, drives the stab trim indicator and
+can lock the parking brake lever, the reverse levers and the speedbrake lever. You control all of this with
+**variables**: your programming writes the value from the aircraft into the variable, and the TQ follows.
+
+| Variable | Values | What it does |
+| --- | --- | --- |
+| `LOCAL:CS_TQ_FORWARD1_MOTOR_ENABLE`, `…FORWARD2_MOTOR_ENABLE` | 0 / 1 | Turns the thrust lever motor on (1) or off (0) |
+| `LOCAL:CS_TQ_FORWARD1_MOTOR_POSITION`, `…FORWARD2_MOTOR_POSITION` | 0–100 | Where the motor moves the thrust lever, in percent of thrust (0 = idle, 100 = full) |
+| `LOCAL:CS_TQ_TRIMWHEEL_MOTOR_ENABLE` | 0 / 1 | Turns the trim wheel motor on (1) or off (0). When turned off, the wheel runs out freely |
+| `LOCAL:CS_TQ_TRIMWHEEL_MOTOR_SPEED` | -4000 to 4000 | Speed of the trim wheel: revolutions per second × 1000. Positive turns nose down, negative nose up |
+| `LOCAL:CS_TQ_TRIM_INDICATOR` | 0–17 | Position of the stab trim indicator needle in units |
+| `LOCAL:CS_TQ_SPEEDBRAKE_MOTOR` | 1 / -1 | Moves the speedbrake lever to **UP** (1) or **DOWN** (-1). SPAD.neXt sets the variable back to 0 by itself, so you can send the next command |
+| `LOCAL:CS_TQ_PARKBRAKE_LOCK` | 0 / 1 | Locks the parking brake lever |
+| `LOCAL:CS_TQ_REVERSE_LOCK` | 0 / 1 | Stops the reverse levers at the reverse idle position |
+| `LOCAL:CS_TQ_FLIGHTDETENT_LOCK` | 0 / 1 | Stops the speedbrake lever at the FLIGHT DETENT position |
+| `LOCAL:CS_TQ_PARKBRAKE_LOCK_CONTINUOUS`, `…REVERSE_LOCK_CONTINUOUS`, `…FLIGHTDETENT_LOCK_CONTINUOUS` | 0 / 1 | 1 = the locking motor keeps running, 0 = it runs once |
+
+**Example – autothrottle.** Program a value change of the aircraft's throttle position (for example
+`GENERAL ENG THROTTLE LEVER POSITION:1`, in percent) to set `LOCAL:CS_TQ_FORWARD1_MOTOR_POSITION` to the same value.
+Set `LOCAL:CS_TQ_FORWARD1_MOTOR_ENABLE` to 1 while the autothrottle is engaged and to 0 when it disconnects. Do the
+same for lever 2.
+
+**Example – stab trim.** Set `LOCAL:CS_TQ_TRIM_INDICATOR` to the aircraft's stab trim in units. To let the trim wheel
+spin while the aircraft trims, set `LOCAL:CS_TQ_TRIMWHEEL_MOTOR_SPEED` and turn `LOCAL:CS_TQ_TRIMWHEEL_MOTOR_ENABLE` on
+while the trim is moving.
+
+:::info
+After connecting, the trim indicator needle first moves to its base position. This takes about 15 seconds; during this
+time the needle does not follow `TRIM_INDICATOR`.
+:::
+
+:::warning Motor switched off by the TQ
+If you hold a lever or the trim wheel against its motor, the TQ switches that motor off to protect it, and the
+matching `I_MOTOR_…_DISABLED` switch turns on. To use the motor again, set its `…_ENABLE` variable to 0 and then back
+to 1.
+:::
+
+:::tip
+While the trim wheel motor turns the wheel, the wheel also sends its normal trim events. If your aircraft then trims
+twice, only send the trim events of `E_TRIMWHEEL` while `LOCAL:CS_TQ_TRIMWHEEL_MOTOR_ENABLE` is 0.
+:::
