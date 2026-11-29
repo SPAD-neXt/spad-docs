@@ -1,0 +1,27 @@
+---
+description: WinCTRL (WinWing) URSA MINOR joysticks and NWS tillers in SPAD.neXt
+title: "URSA MINOR & NWS"
+sidebar_position: 10
+---
+
+# URSA MINOR & NWS
+
+These WinCTRL devices are game controllers. SPAD.neXt shows them like any other joystick, with their axes, buttons and
+hat switch. They do not need the WinCTRL switches in the settings.
+
+| Device | Device name in SPAD.neXt | Extra controls |
+| --- | --- | --- |
+| URSA MINOR 32 joystick, left and right | **WINCTRL URSA MINOR 32 Joystick L** / **R** | Backlight and vibration |
+| URSA MINOR fighter flight stick, left and right | **WINWING URSA MINOR FIGHTER FLIGHT STICK L** / **R** | Backlight and vibration |
+| NWS tiller, left and right | **WINCTRL 32 NWS L** / **R** | Backlight |
+
+## Backlight and vibration
+
+The device page has a slider for each extra control. Your programming can change them with these variables:
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_URSA_L_BACKLIGHT`, `LOCAL:WW_URSA_R_BACKLIGHT` | 0–255 | Backlight of the left / right stick (default 128) |
+| `LOCAL:WW_URSA_L_VIBRATION`, `LOCAL:WW_URSA_R_VIBRATION` | 0–255 | Vibration of the left / right stick (0 = off, default) |
+
+The URSA MINOR 32 joystick and the fighter flight stick of the same side use the same variable names.

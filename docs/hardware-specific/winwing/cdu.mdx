@@ -1,0 +1,124 @@
+---
+description: WinCTRL (WinWing) Airbus MCDU and Boeing PFP3N, PFP4, PFP7 in SPAD.neXt
+title: "MCDU & PFP"
+sidebar_position: 4
+---
+
+# MCDU & PFP
+
+:::danger
+The WinCTRL CDUs are complete edition features.
+:::
+
+SPAD.neXt supports these WinCTRL CDUs:
+
+* Airbus MCDU
+* Boeing PFP3N, PFP4 and PFP7
+
+SPAD.neXt detects the model by itself. The device page is **WinWing CDU**.
+
+Configure every CDU in SimAppPro as **CAPTAIN**, then close SimAppPro. Which side of the aircraft the CDU shows is
+selected in SPAD.neXt (see below). For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+The CDU shows the CDU of the aircraft. Which aircraft are supported and what they need is listed on
+[CDU Devices](../cdu-devices.mdx).
+
+## Which CDU of the aircraft is shown
+
+The easiest way is a reference snippet. It puts a start page on the device where you choose the CDU of the aircraft
+with the line select keys:
+
+| Snippet | For |
+| --- | --- |
+| #13165 | PFP3N, PFP4, PFP7 |
+| #13161 | Airbus MCDU |
+
+Download the snippet for your device from the online snippets in SPAD.neXt. On the start page **SPAD Menu**:
+
+| Key | Shows |
+| --- | --- |
+| `L1` | Left CDU (captain) |
+| `L2` | Right CDU (first officer) |
+| `L3` | Center CDU |
+| `R6` | **System Status**: whether the left and right CDU of the aircraft are available, CPU load, SPAD.neXt CPU load and the aircraft. `R6` again, or the first function key (DIR on the MCDU, INIT REF on the PFP), goes back |
+
+A CDU that the aircraft does not have, or that is not available yet, is shown greyed out. To come back to the start
+page from a CDU, hold the **MENU** key (`BTN_B5`) on the PFP, or the empty key right of **DATA** (top row, `BTN_B16`)
+on the MCDU.
+
+For your own programming, the device variable `DEVICE:CMCDU_CDUINDEX` selects the CDU that the device shows:
+
+| Value | CDU |
+| --- | --- |
+| 0 | Left (captain) |
+| 1 | Right (first officer) |
+| 2 | Center |
+| 99 | None: the CDU shows the pages of your own programming |
+
+## Keys
+
+All keys can be programmed like buttons, for example to use the CDU for something else than the aircraft CDU.
+
+| Name | Key |
+| --- | --- |
+| `KEY_L1` … `KEY_L6`, `KEY_R1` … `KEY_R6` | Line select keys left and right |
+| `KEY_A` … `KEY_Z`, `KEY_0` … `KEY_9`, `KEY_DOT`, `KEY_PLUS_MINUS`, `KEY_SPACE`, `KEY_SLASH`, `KEY_CLR` | Letters, numbers and the other keys of the keyboard |
+| `KEY_BRT_MINUS`, `KEY_BRT_PLUS` | Brightness keys (DIM and BRT on the MCDU) |
+| `BTN_B0` … `BTN_B18` | Function keys, see the tables below |
+
+### Function keys of the MCDU
+
+| Name | Key | Name | Key |
+| --- | --- | --- | --- |
+| `BTN_B0` | DIR | `BTN_B8` | SEC F-PLN |
+| `BTN_B1` | PROG | `BTN_B9` | ATC COMM |
+| `BTN_B2` | PERF | `BTN_B10` | MCDU MENU |
+| `BTN_B3` | INIT | `BTN_B11` | AIRPORT |
+| `BTN_B4` | DATA | `BTN_B12` | Key without a label right of AIRPORT |
+| `BTN_B16` | Key without a label right of DATA (top row) | `BTN_B13`, `BTN_B14` | PREV PAGE, NEXT PAGE |
+| `BTN_B5` | F-PLN | `BTN_B17`, `BTN_B18` | Up and down arrows |
+| `BTN_B6` | RAD NAV | `BTN_B15` | OVFY |
+| `BTN_B7` | FUEL PRED | | |
+
+### Function keys of the PFP3N, PFP4 and PFP7
+
+| Name | Key | Name | Key |
+| --- | --- | --- | --- |
+| `BTN_B0` | INIT REF | `BTN_B8` | HOLD |
+| `BTN_B1` | RTE | `BTN_B9` | PROG |
+| `BTN_B2` | CLB | `BTN_B10` | EXEC |
+| `BTN_B3` | CRZ | `BTN_B11` | N1 LIMIT |
+| `BTN_B4` | DES | `BTN_B12` | FIX |
+| `BTN_B5` | MENU | `BTN_B13`, `BTN_B14` | PREV PAGE, NEXT PAGE |
+| `BTN_B6` | LEGS | `BTN_B15` | DEL |
+| `BTN_B7` | DEP ARR | | |
+
+## Lights
+
+| CDU | Lights |
+| --- | --- |
+| Airbus MCDU | `L_MCDU_FAIL`, `L_MCDU_FM`, `L_MCDU_FM1`, `L_MCDU_FM2`, `L_MCDU_IND`, `L_MCDU_RDY`, `L_MCDU_MCDU`, `L_MCDU_MENU`, `L_MCDU_BAR` |
+| PFP3N, PFP4, PFP7 | `CDU_LED_CALL`, `CDU_LED_FAIL`, `CDU_LED_MSG`, `CDU_LED_OFST`, `CDU_LED_EXEC` |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `DEVICE:CMCDU_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the display |
+| `DEVICE:CMCDU_KEY_BRIGHTNESS` | 0–255 | Backlight of the keys |
+| `DEVICE:CMCDU_LED_BRIGHTNESS` | 0–255 | Brightness of the lights |
+
+## Settings
+
+Every CDU has its own group in the settings, named after the model and the serial number of the device, for example
+**MCDU (…)** or **PFP3N (…)**. The switch of the group turns SPAD.neXt support for this one CDU on or off. The group
+has:
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Key, display and LED brightness for power on | 128 | Brightness with virtual power on (0–255) |
+| Key, display and LED brightness for power off | 0 | Brightness with virtual power off (0–255) |
+| **Horizontal (X) offset**, **Vertical (Y) offset** | 52, 16 | Moves the text on the screen |
+| **NoLowerCase** | off | Shows all text in capital letters |
+| **FontFile** | default | Font of the CDU screen. **Import Fonts** copies the fonts of an installed SimAppPro to SPAD.neXt so you can choose them here |
+| Color settings | | The screen color SPAD.neXt uses for each CDU color |

@@ -1,0 +1,61 @@
+---
+description: WinCTRL (WinWing) URSA MINOR PAC-32 throttle and add-on in SPAD.neXt
+title: "PAC-32"
+sidebar_position: 7
+---
+
+# PAC-32
+
+SPAD.neXt supports the WinCTRL URSA MINOR Airbus throttle PAC-32, with and without the add-on (speed brake, flaps,
+rudder trim and parking brake). The device page is **WinWing PAC32**. It has two parts: **THROTTLE** and **ADDON**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+## Throttle
+
+| Name | What it is |
+| --- | --- |
+| `ENG1LEVER`, `ENG2LEVER` | Thrust levers 1 and 2 (axes) |
+| `ENG1LEVER`, `ENG2LEVER` **TOGA**, **FLX_MCT**, **CLIMB**, **IDLE** | Detents of the thrust lever |
+| `ENG1LEVER`, `ENG2LEVER` **REVERSER_ACTIVE**, **REVERSER_IDLE**, **REVERSER_FULL** | Reverser positions of the thrust lever |
+| `ENG1LEVER`, `ENG2LEVER` **ATDISCONNECT** | Autothrust disconnect button on the thrust lever |
+| `ENG1MASTERSWITCH`, `ENG2MASTERSWITCH` | Engine master switches 1 and 2 |
+| `ENGSTART` | Engine mode selector: **CRANK**, **NORM**, **IGN** |
+| `ENG1BUTTON`, `ENG2BUTTON` | ENG 1 and ENG 2 buttons |
+| `L_ENG1FAULT`, `L_ENG1FIRE`, `L_ENG2FAULT`, `L_ENG2FIRE` | FAULT and FIRE lights of engine 1 and 2 |
+
+The detents, the reverser positions and the disconnect button are events of the thrust lever: open the lever on the
+device page and choose the position. Each of them also has its own variable, for example
+`LOCAL:WW_PAC32_L_ENG1LEVER_TOGA`.
+
+## Add-on
+
+| Name | What it is |
+| --- | --- |
+| `SPEEDBRAKE` | Speed brake lever (axis) |
+| `SPEEDBRAKE` **SPEEDBRAKE_ARMED**, **SPEEDBRAKE_RET**, **SPEEDBRAKE_HALF**, **SPEEDBRAKE_FULL** | Positions of the speed brake lever |
+| `FLAPS` | Flaps lever (axis) |
+| `FLAPS` **FLAPS_0**, **FLAPS_1**, **FLAPS_2**, **FLAPS_3**, **FLAPS_FULL** | Positions of the flaps lever |
+| `RUDDERTRIM` | Rudder trim switch: **RUDTRIM_LEFT**, **RUDTRIM_NEUTRAL**, **RUDTRIM_RIGHT** |
+| `RESET` | Rudder trim reset button |
+| `D_RUDDERTRIM` | Rudder trim display, for example `L2.5` |
+| `PARKBRAKE` | Parking brake switch |
+
+## Brightness and vibration
+
+The variable names have `_L_` or `_R_`, depending on the version of the throttle. The table shows the `_L_` names.
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_PAC32_L_BACKLIGHT` | 0–255 | Backlight of the throttle |
+| `LOCAL:WW_PAC32_L_LED_BRIGHTNESS` | 0–255 | Brightness of the lights |
+| `LOCAL:WW_PAC32_L_RUDDER_BACKLIGHT` | 0–255 | Backlight of the add-on |
+| `LOCAL:WW_PAC32_L_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the rudder trim display |
+| `LOCAL:WW_PAC32_L_ENG1LEVER_VIBRATION`, `LOCAL:WW_PAC32_L_ENG2LEVER_VIBRATION` | 0–255 | Vibration of thrust lever 1 / 2 (0 = off, default) |
+
+The power-on defaults for the brightness are set in the SPAD.neXt settings in the group **PAC32**.
+
+### Example: let the thrust levers vibrate
+
+Set `LOCAL:WW_PAC32_L_ENG1LEVER_VIBRATION` and `LOCAL:WW_PAC32_L_ENG2LEVER_VIBRATION` to a value above 0 to make the
+levers vibrate, for example on touchdown or when the reversers are active, and set them back to 0 to stop it.

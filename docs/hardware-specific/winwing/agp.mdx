@@ -1,0 +1,57 @@
+---
+description: WinCTRL (WinWing) Airbus AGP (gear, brake and clock panel) in SPAD.neXt
+title: "AGP"
+sidebar_position: 6
+---
+
+# AGP
+
+SPAD.neXt supports the WinCTRL Airbus AGP: landing gear lever, gear indicators, brake panel and clock. The device page
+is **WinWing AGP**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+## Gear and brakes
+
+| Name | What it is |
+| --- | --- |
+| `I_GEAR` | Landing gear lever: **GEAR_UP**, **GEAR_DOWN** |
+| `L_GEAR_DOWN` | Light in the gear lever |
+| `L_GEAR_LEFT_UNLK`, `L_GEAR_LEFT_DOWN` | UNLK and DOWN lights of the left gear indicator |
+| `L_GEAR_CENTER_UNLK`, `L_GEAR_CENTER_DOWN` | UNLK and DOWN lights of the nose gear indicator |
+| `L_GEAR_RIGHT_UNLK`, `L_GEAR_RIGHT_DOWN` | UNLK and DOWN lights of the right gear indicator |
+| `I_AUTO_BRK_LO`, `I_AUTO_BRK_MED`, `I_AUTO_BRK_MAX` | Autobrake buttons LO, MED and MAX |
+| `L_AUTO_BRK_LO_DECEL`, `L_AUTO_BRK_LO_ON` (same for `MED`, `MAX`) | DECEL and ON lights in the autobrake buttons |
+| `I_BRK_FAN` | Brake fan button |
+| `L_BRK_FAN_HOT`, `L_BRK_FAN_ON` | HOT and ON lights in the brake fan button |
+| `I_ANTISKID` | Anti skid switch |
+| `I_TERR_ON_ND` | TERR ON ND button |
+| `L_TERR_ON_ND` | ON light in the TERR ON ND button |
+
+## Clock
+
+| Name | What it is |
+| --- | --- |
+| `I_CLOCK_CHR` | CHR button; turning left and right are events of the same element |
+| `I_CLOCK_RST` | RST control: turning and pushing are events of `I_CLOCK_RST` |
+| `I_CLOCK_DATE` | DATE control: turning and pushing are events of `I_CLOCK_DATE` |
+| `I_CLOCK_SOURCE` | Clock source selector: **GPS**, **INT**, **SET** |
+| `I_CLOCK_MODE` | ET selector: **RUN**, **STP**, **RST** |
+| `D_CLOCK_CHR` | Chrono display |
+| `D_CLOCK_UTC` | UTC display |
+| `D_CLOCK_ET` | Elapsed time display |
+
+The clock displays show the colons themselves: write the value with colons, for example `12:34` for the chrono and the
+elapsed time or `12:34:56` for UTC.
+
+## Brightness and light sensor
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_AGP_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:WW_AGP_LED_BRIGHTNESS` | 0–255 | Brightness of the lights |
+| `LOCAL:WW_AGP_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the clock displays |
+| `LOCAL:WW_AGP_AMBIENT_SENSOR` | 0–4096 | Value of the light sensor of the AGP |
+
+The power-on defaults are set in the SPAD.neXt settings in the group **AGP**. The setting **EnableAmbientSensor** in
+the same group turns the light sensor of the AGP on (off by default).

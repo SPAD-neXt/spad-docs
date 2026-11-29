@@ -1,0 +1,45 @@
+---
+description: WinCTRL (WinWing) RMP radio management panel in SPAD.neXt
+title: "RMP"
+sidebar_position: 9
+---
+
+# RMP
+
+SPAD.neXt supports the WinCTRL Airbus RMP (radio management panel) in its left, right and center version. The device
+page is **WinWing RMP**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+## Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_RMP_FREQ` | Frequency knob with inner and outer ring; turning the inner and the outer ring are events of the knob |
+| `I_RMP_SWAPSTBYACTIVE` | Transfer button (swaps active and standby frequency) |
+| `I_RMP_VHF1`, `I_RMP_VHF2`, `I_RMP_VHF3` | VHF 1, 2 and 3 buttons |
+| `I_RMP_HF1`, `I_RMP_HF2`, `I_RMP_AM` | HF 1, HF 2 and AM buttons |
+| `I_RMP_NAV`, `I_RMP_VOR`, `I_RMP_ILS`, `I_RMP_GLS`, `I_RMP_MLS`, `I_RMP_ADF` | NAV and navigation buttons |
+| `I_RMP_LOAD` | LOAD button |
+| `I_RMP_POWER` | Power switch |
+
+## Displays and lights
+
+| Name | What it is |
+| --- | --- |
+| `D_RMP_ACTIVEFREQ` | Active frequency (6 digits, for example `118.000`) |
+| `D_RMP_STBYFREQ` | Standby frequency (6 digits) |
+| `L_RMP_VHF1`, `L_RMP_VHF2`, `L_RMP_VHF3`, `L_RMP_HF1`, `L_RMP_HF2`, `L_RMP_AM`, `L_RMP_NAV`, `L_RMP_VOR`, `L_RMP_ILS`, `L_RMP_GLS`, `L_RMP_MLS`, `L_RMP_ADF`, `L_RMP_LOAD` | The light in the button of the same name (for example `L_RMP_VHF1` in `I_RMP_VHF1`) |
+| `L_RMP_SEL` | SEL light |
+
+## Brightness
+
+The variable names have `_L_`, `_R_` or `_C_` for the left, right and center RMP. The table shows the left RMP.
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_RMP_L_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:WW_RMP_L_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the displays |
+| `LOCAL:WW_RMP_L_LED_BRIGHTNESS` | 0–255 | Brightness of the lights |
+
+The power-on defaults are set in the SPAD.neXt settings in the group **RMP**.

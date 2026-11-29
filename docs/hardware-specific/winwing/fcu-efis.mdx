@@ -1,0 +1,85 @@
+---
+description: WinCTRL (WinWing) Airbus FCU and EFIS in SPAD.neXt
+title: "A320 FCU & EFIS"
+sidebar_position: 1
+---
+
+# A320 FCU & EFIS
+
+SPAD.neXt supports the WinCTRL Airbus FCU alone and together with the left EFIS, the right EFIS or both. SPAD.neXt
+detects which EFIS panels are part of your FCU unit and shows them on the same device page, **WinWing FCU**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx). The FCU needs firmware 1.16 or newer.
+
+## FCU
+
+### Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_GLARE_FCU_SPD`, `E_GLARE_FCU_HDG`, `E_GLARE_FCU_ALTITUDE`, `E_GLARE_FCU_VS` | Knobs for speed, heading, altitude and vertical speed. Turning, pushing (**PUSH**) and pulling (**PULL**) are events of the knob |
+| `E_GLARE_FCU_ALTITUDE` **ALTITUDECHANGE100**, **ALTITUDECHANGE1000** | The 100 / 1000 ft step switch at the altitude knob |
+| `I_GLARE_FCU_AP1`, `I_GLARE_FCU_AP2`, `I_GLARE_FCU_ATHR` | Autopilot 1 / 2 and autothrust buttons |
+| `I_GLARE_FCU_LOC`, `I_GLARE_FCU_APPR`, `I_GLARE_FCU_EXPED` | LOC, APPR and EXPED buttons |
+| `I_GLARE_FCU_SPDMACH` | SPD/MACH button |
+| `I_GLARE_FCU_HDGVSTRKFPA` | HDG-V/S / TRK-FPA button |
+| `I_GLARE_FCU_METRICALT` | Metric altitude button |
+
+### Displays
+
+| Name | Display |
+| --- | --- |
+| `D_GLARE_FCU_SPD` | Speed / Mach (3 characters) |
+| `D_GLARE_FCU_HDG` | Heading / track (3 characters) |
+| `D_GLARE_FCU_ALT` | Altitude (5 characters) |
+| `D_GLARE_FCU_VS` | Vertical speed / flight path angle (5 characters) |
+
+A value that starts with `-` shows the minus sign in the vertical speed display. Other values show the plus sign. The
+variable `LOCAL:WW_FCU_D_GLARE_FCU_VS_SIGN` (1 = on, default) turns this sign handling on or off.
+
+### Lights
+
+| Name | Light |
+| --- | --- |
+| `L_GLARE_FCU_AP1`, `L_GLARE_FCU_AP2`, `L_GLARE_FCU_ATHR`, `L_GLARE_FCU_LOC`, `L_GLARE_FCU_APPR`, `L_GLARE_FCU_EXPED` | The light in the button of the same name |
+| `L_GLARE_FCU_SPD`, `L_GLARE_FCU_MACH` | SPD and MACH labels in the speed display |
+| `L_GLARE_FCU_HDG`, `L_GLARE_FCU_TRK`, `L_GLARE_FCU_LAT` | HDG, TRK and LAT labels in the heading display |
+| `L_GLARE_FCU_HDGVS`, `L_GLARE_FCU_TRKFPA` | HDG V/S and TRK FPA labels |
+| `L_GLARE_FCU_ALT`, `L_GLARE_FCU_ALTLVLCH` | ALT and LVL/CH labels in the altitude display |
+| `L_GLARE_FCU_VS`, `L_GLARE_FCU_FPA` | V/S and FPA labels in the vertical speed display |
+| `L_GLARE_FCU_AIRSPEEDDOT`, `L_GLARE_FCU_HDGDOT`, `L_GLARE_FCU_ALTDOT` | Managed mode dots in the speed, heading and altitude displays |
+
+## EFIS
+
+The left EFIS uses `EFISCS` in its names, the right EFIS `EFISFO`. The table shows the left EFIS; for the right EFIS
+replace `EFISCS` with `EFISFO`.
+
+### Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_GLARE_EFISCS_ALTPRESSURE` | Barometer knob. Turning, pushing (**KOHLSMANPUSH**) and pulling (**KOHLSMANPULL**) are events of the knob |
+| `E_GLARE_EFISCS_ALTPRESSURE` **QNHMB**, **QNHINHG** | Barometer unit switch: hPa or inHg |
+| `E_GLARE_EFISCS_NDMODE` | ND mode selector: **NDILSMODE**, **NDVORMODE**, **NDNAVMODE**, **NDARCMODE**, **NDPLANMODE** |
+| `E_GLARE_EFISCS_NDRANGE` | ND range selector: **NDRANGE10** to **NDRANGE320** |
+| `E_GLARE_EFISCS_VORADF1`, `E_GLARE_EFISCS_VORADF2` | ADF/VOR switches 1 and 2: **NAV1ADF**, **NAV1OFF**, **NAV1VOR** (switch 2: **NAV2…**) |
+| `I_GLARE_EFISCS_CSTR`, `I_GLARE_EFISCS_WPT`, `I_GLARE_EFISCS_VORD`, `I_GLARE_EFISCS_NDB`, `I_GLARE_EFISCS_ARPT` | Map buttons |
+| `I_GLARE_EFISCS_FD`, `I_GLARE_EFISCS_ILS` | FD and LS buttons |
+
+### Display and lights
+
+| Name | What it is |
+| --- | --- |
+| `D_GLARE_EFISCS_ALTPRESSURE` | Barometer display (4 characters) |
+| `L_GLARE_EFISCS_QFE`, `L_GLARE_EFISCS_QNH` | QFE and QNH labels in the barometer display |
+| `L_GLARE_EFISCS_CSTR`, `L_GLARE_EFISCS_WPT`, `L_GLARE_EFISCS_VORD`, `L_GLARE_EFISCS_NDB`, `L_GLARE_EFISCS_ARPT`, `L_GLARE_EFISCS_FD`, `L_GLARE_EFISCS_ILS` | The light in the button of the same name |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_FCU_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:WW_FCU_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the displays |
+| `LOCAL:WW_FCU_LIGHT_BRIGHTNESS` | 0–255 | Brightness of the button lights |
+
+The power-on defaults are set in the SPAD.neXt settings in the group **Airbus FCU**.
