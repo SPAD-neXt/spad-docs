@@ -1,0 +1,58 @@
+---
+description: Cockpit-Simulator 737 MCP and MCP-LITE in SPAD.neXt
+title: "737 MCP"
+sidebar_position: 1
+---
+
+# 737 MCP
+
+SPAD.neXt supports the Cockpit-Simulator Boeing 737 MCP (mode control panel) and the **MCP-LITE**. SPAD.neXt detects
+the model and its hardware version by itself. The device page is **CS MCP** (**CS MCP-LITE** for the MCP-LITE).
+
+For setup, chaining and the common settings see [Cockpit-Simulator](./README.mdx). The left and right EFIS panels can
+be chained behind the MCP, see [737 EFIS](./efis.mdx).
+
+## Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_IAS`, `E_HDG`, `E_ALT`, `E_VS`, `E_COURSE1`, `E_COURSE2` | Knobs for speed, heading, altitude, vertical speed and course 1 / 2 |
+| `R_BANK` | Bank angle selector (10, 15, 20, 25, 30); it is shown on the heading knob |
+| `I_N1`, `I_SPEED`, `I_VNAV`, `I_LVLCHG`, `I_HDGSEL`, `I_LNAV`, `I_VORLOC`, `I_APP`, `I_ALTHLD`, `I_VS` | Mode buttons |
+| `I_CMDA`, `I_CWSA`, `I_CMDB`, `I_CWSB` | Autopilot CMD and CWS buttons |
+| `I_CO` | C/O (IAS/MACH changeover) button |
+| `I_SPDINTV`, `I_ALTINTV` | Speed and altitude intervention buttons |
+| `I_FD1`, `I_FD2` | Flight director switches |
+| `I_ATARM` | Autothrottle arm switch |
+| `I_DISENGAGE` | Autopilot disengage bar |
+
+## Displays
+
+| Name | Display |
+| --- | --- |
+| `D_COURSE1`, `D_COURSE2` | Course 1 / 2 |
+| `D_IAS` | IAS/MACH |
+| `D_HDG` | Heading |
+| `D_ALT` | Altitude |
+| `D_VSPEED` | Vertical speed |
+
+Program the displays like any other display in SPAD.neXt. `D_IAS_OVERSPEED` and `D_IAS_UNDERSPEED` switch the
+overspeed and underspeed flags in the IAS display on and off.
+
+## Lights
+
+| Name | Light |
+| --- | --- |
+| `L_N1` … `L_VS`, `L_CMDA`, `L_CWSA`, `L_CMDB`, `L_CWSB` | The light in the button of the same name (for example `L_APP` in `I_APP`) |
+| `L_MA1`, `L_MA2` | MA lights next to the flight director switches (master flight director) |
+| `L_ATARM` | Light of the autothrottle arm switch |
+| `L_ATARMLOCK` | Holds the autothrottle arm switch in the ARM position with its magnet. Not on the MCP-LITE, which has no magnet |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:CS_MCP_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:CS_MCP_BRIGHTNESS` | 0–255 | Brightness of the displays |
+
+The defaults for power on and power off are set in the SPAD.neXt settings under **Boeing MCP**.

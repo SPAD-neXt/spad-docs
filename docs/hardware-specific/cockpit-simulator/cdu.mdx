@@ -1,0 +1,59 @@
+---
+description: Cockpit-Simulator CDU and v2 CDU (320A MCDU, 737X, 737M, 747X, 777X) in SPAD.neXt
+title: "CDU"
+sidebar_position: 4
+---
+
+# CDU
+
+SPAD.neXt supports the Cockpit-Simulator CDUs:
+
+* CDU (first version)
+* v2 CDU: 320A MCDU, 737X CDU, 737M CDU, 747X CDU, 777X CDU. SPAD.neXt detects the model by itself.
+
+Each CDU is connected with USB on its own; CDUs are not chained. For the common settings see
+[Cockpit-Simulator](./README.mdx).
+
+The CDU shows the CDU of the aircraft. Which aircraft are supported and what they need is listed on
+[CDU Devices](../cdu-devices.mdx).
+
+## Which CDU of the aircraft is shown
+
+The device variable `DEVICE:CMCDU_CDUINDEX` selects the CDU of the aircraft that the device shows:
+
+| Value | CDU |
+| --- | --- |
+| 0 | Left (captain) |
+| 1 | Right (first officer) |
+| 2 | Center |
+| 99 | None: the CDU shows the pages of your own programming |
+
+## Keys
+
+All keys can be programmed like buttons, for example to use the CDU for something else than the aircraft CDU.
+
+| Name | Key |
+| --- | --- |
+| `KEY_L1` … `KEY_L6`, `KEY_R1` … `KEY_R6` | Line select keys left and right |
+| `KEY_A` … `KEY_Z`, `KEY_0` … `KEY_9`, `KEY_DOT`, `KEY_PLUS_MINUS`, `KEY_SPACE`, `KEY_SLASH`, `KEY_CLR` | Letters, numbers and the other keys of the keyboard |
+| `KEY_BRT_MINUS`, `KEY_BRT_PLUS` | Brightness keys |
+| `BTN_B0` … `BTN_B18` | Function keys; the device page shows the label of each key (for example INIT REF, RTE, EXEC on the Boeing CDUs, DIR, PROG, PERF on the MCDU) |
+
+## Lights
+
+| CDU | Lights |
+| --- | --- |
+| Boeing CDUs | `CDU_LED_CALL`, `CDU_LED_FAIL`, `CDU_LED_MSG`, `CDU_LED_OFST`, `CDU_LED_EXEC` |
+| 320A MCDU | `L_MCDU_FAIL`, `L_MCDU_FM`, `L_MCDU_FM1`, `L_MCDU_FM2`, `L_MCDU_IND`, `L_MCDU_RDY`, `L_MCDU_MCDU`, `L_MCDU_MENU`, `L_MCDU_BAR` |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `DEVICE:CMCDU_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the display |
+| `DEVICE:CMCDU_KEY_BRIGHTNESS` | 0–255 | Backlight of the keys |
+| `DEVICE:CMCDU_LED_BRIGHTNESS` | 0–255 | Brightness of the lights |
+
+The defaults for power on and power off are set in the SPAD.neXt settings under **CDU**. There you also find
+**KeyThreshold** (default 100): a second press of the same key within this time in milliseconds is ignored. Raise it
+if a key sometimes counts twice.
