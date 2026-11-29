@@ -1,0 +1,57 @@
+---
+description: Thrustmaster TCA Quadrant Airbus edition and add-ons in SPAD.neXt
+title: "TCA Quadrant Airbus"
+sidebar_position: 1
+---
+
+# TCA Quadrant Airbus
+
+SPAD.neXt supports the Thrustmaster TCA Quadrant Airbus edition for engines 1&2 and for engines 3&4, with the add-ons.
+SPAD.neXt shows the device as **TCA Q-Eng**. For the setup see [Thrustmaster](./README.mdx).
+
+The device page has four tabs:
+
+| Tab | Content |
+| --- | --- |
+| **Engine 1&2** (**Engine 3&4**) | Picture of the thrust levers and the engine panel |
+| **Left Addon** | Picture of the speed brake lever and the gear / autobrake panel |
+| **Right Addon** | Picture of the flap lever and the parking brake / rudder trim panel |
+| **Rudder Addon** | Rudder and toe brakes, listed in groups (Axes) |
+
+## Engine tab
+
+| Name | What it is |
+| --- | --- |
+| `X_AXIS`, `Y_AXIS` | Left and right thrust lever |
+| `BUTTON_1`, `BUTTON_2` | A/THR disconnect button on the left and right thrust lever; events of `X_AXIS` / `Y_AXIS` |
+| `BUTTON_9`, `BUTTON_10`, `BUTTON_11` | Left thrust lever detents: TO/GA, FLX/MCT, CL |
+| `BUTTON_13`, `BUTTON_14`, `BUTTON_15` | Right thrust lever detents: TO/GA, FLX/MCT, CL |
+| `BUTTON_12`, `BUTTON_16` | Left and right reverser active |
+| `BUTTON_3`, `BUTTON_4` | Left and right engine master switch |
+| `BUTTON_5`, `BUTTON_6` | Left and right fire / fault button |
+| `ENGINEMODE` | Engine mode selector: **MODE_CRANK**, **MODE_NORM**, **MODE_IGNITION** (from `BUTTON_7` and `BUTTON_8`) |
+
+## Left Addon tab
+
+| Name | What it is |
+| --- | --- |
+| `RZ_AXIS` | Speed brake lever |
+| `BUTTON_27` … `BUTTON_31` | Speed brake positions: retract, 1/4, 1/2, 3/4, full |
+| `BUTTON_21` | Gear lever |
+| `AUTOBRAKE` | Autobrake selector: **MODE_ABRK_DISARM**, **MODE_ABRK_BTV**, **MODE_ABRK_LO**, **MODE_ABRK_2**, **MODE_ABRK_3**, **MODE_ABRK_HI** (from `BUTTON_22` … `BUTTON_26`) |
+
+## Right Addon tab
+
+| Name | What it is |
+| --- | --- |
+| `Z_AXIS` | Flap lever |
+| `RUDDERTRIM` | Rudder trim switch: **RUDTRIM_LEFT**, **RUDTRIM_RIGHT** (and **…_HELD** while held), **RUDTRIM_NEUTRAL** when released (from `BUTTON_18` and `BUTTON_19`) |
+| `BUTTON_20` | Parking brake |
+| `BUTTON_17` | Button 17 |
+
+## Rudder Addon tab
+
+| Name | What it is |
+| --- | --- |
+| `SLIDER` | Rudder |
+| `RY_AXIS`, `RX_AXIS` | Left and right toe brake |
