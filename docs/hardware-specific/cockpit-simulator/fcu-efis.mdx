@@ -1,0 +1,92 @@
+---
+description: Cockpit-Simulator A320 FCU and A320 EFIS control panels in SPAD.neXt
+title: "A320 FCU & EFIS"
+sidebar_position: 3
+---
+
+# A320 FCU & EFIS
+
+SPAD.neXt supports the Cockpit-Simulator Airbus A320 FCU and the left and right A320 EFIS control panels. Connect the
+FCU with USB and chain the EFIS panels behind it; see [Cockpit-Simulator](./README.mdx) for chaining and the common
+settings. The device pages are **CS FCU**, **CS AEFIS-L** and **CS AEFIS-R**.
+
+## FCU
+
+### Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_GLARE_FCU_SPD`, `E_GLARE_FCU_HDG`, `E_GLARE_FCU_ALTITUDE`, `E_GLARE_FCU_VS` | Knobs for speed, heading, altitude and vertical speed |
+| `E_GLARE_FCU_SPD_PUSH`, `…_PULL` (same for `HDG`, `ALTITUDE`, `VS`) | Pushing and pulling the knob |
+| `E_GLARE_FCU_ALTITUDE_SWITCH100`, `E_GLARE_FCU_ALTITUDE_SWITCH1000` | Altitude step switch: 100 or 1000 ft |
+| `I_GLARE_FCU_AP1`, `I_GLARE_FCU_AP2`, `I_GLARE_FCU_ATHR` | Autopilot 1 / 2 and autothrust buttons |
+| `I_GLARE_FCU_LOC`, `I_GLARE_FCU_APPR`, `I_GLARE_FCU_EXPED` | LOC, APPR and EXPED buttons |
+| `I_GLARE_FCU_SPDMACH` | SPD/MACH button |
+| `I_GLARE_FCU_HDGVSTRKFPA` | HDG-V/S / TRK-FPA button |
+| `I_GLARE_FCU_METRICALT` | Metric altitude button |
+
+### Displays
+
+| Name | Display |
+| --- | --- |
+| `D_GLARE_FCU_SPD` | Speed / Mach |
+| `D_GLARE_FCU_HDG` | Heading / track |
+| `D_GLARE_FCU_ALT` | Altitude |
+| `D_GLARE_FCU_VS` | Vertical speed / flight path angle |
+
+### Lights
+
+| Name | Light |
+| --- | --- |
+| `L_GLARE_FCU_AP1`, `L_GLARE_FCU_AP2`, `L_GLARE_FCU_ATHR`, `L_GLARE_FCU_LOC`, `L_GLARE_FCU_APPR`, `L_GLARE_FCU_EXPED` | The light in the button of the same name |
+| `L_GLARE_FCU_SPD`, `L_GLARE_FCU_MACH` | SPD and MACH labels in the speed display |
+| `L_GLARE_FCU_HDG`, `L_GLARE_FCU_TRK`, `L_GLARE_FCU_LAT` | HDG, TRK and LAT labels in the heading display |
+| `L_GLARE_FCU_HDGVS`, `L_GLARE_FCU_TRKFPA` | HDG V/S and TRK FPA labels |
+| `L_GLARE_FCU_ALT`, `L_GLARE_FCU_ALTLVLCH` | ALT and LVL/CH labels in the altitude display |
+| `L_GLARE_FCU_VS`, `L_GLARE_FCU_FPA` | V/S and FPA labels in the vertical speed display |
+| `L_GLARE_FCU_AIRSPEEDDOT`, `L_GLARE_FCU_HDGDOT`, `L_GLARE_FCU_ALTDOT` | Managed mode dots in the speed, heading and altitude displays |
+
+### Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:CS_FCU_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:CS_FCU_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the displays |
+| `LOCAL:CS_FCU_LIGHT_BRIGHTNESS` | 0–255 | Brightness of the button lights |
+
+The defaults for power on and power off are set in the SPAD.neXt settings under **Airbus FCU**.
+
+## EFIS
+
+The left and the right EFIS have the same names; their variables have `_L` or `_R`.
+
+### Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_ALTPRESSURE` | Barometer knob |
+| `E_ALTPRESSURE_PUSH`, `E_ALTPRESSURE_PULL` | Pushing and pulling the barometer knob |
+| `E_ALTPRESSURE_QNHMB`, `E_ALTPRESSURE_QNHINHG` | Barometer unit switch: hPa or inHg |
+| `E_NDMODE` | ND mode selector: **NDILSMODE**, **NDVORMODE**, **NDNAVMODE**, **NDARCMODE**, **NDPLANMODE** |
+| `E_NDRANGE` | ND range selector: **NDRANGE10** to **NDRANGE320** |
+| `E_VORADF1`, `E_VORADF2` | ADF/VOR switches 1 and 2: **ADF**, **OFF**, **VOR** |
+| `I_CSTR`, `I_WPT`, `I_VORD`, `I_NDB`, `I_ARPT` | Map buttons |
+| `I_FD`, `I_ILS` | FD and LS buttons |
+
+### Display and lights
+
+| Name | What it is |
+| --- | --- |
+| `D_ALTPRESSURE` | Barometer display |
+| `L_QFE`, `L_QNH` | QFE and QNH labels in the barometer display |
+| `L_CSTR`, `L_WPT`, `L_VORD`, `L_NDB`, `L_ARPT`, `L_FD`, `L_ILS` | The light in the button of the same name |
+
+### Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:CS_AEFIS_L_BACKLIGHT`, `LOCAL:CS_AEFIS_R_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:CS_AEFIS_L_DISPLAY_BRIGHTNESS`, `LOCAL:CS_AEFIS_R_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the display |
+| `LOCAL:CS_AEFIS_L_LIGHT_BRIGHTNESS`, `LOCAL:CS_AEFIS_R_LIGHT_BRIGHTNESS` | 0–255 | Brightness of the button lights |
+
+The defaults for power on and power off are set in the SPAD.neXt settings under **Airbus EFIS**.

@@ -1,0 +1,31 @@
+---
+description: Cockpit-Simulator 737 EFIS control panels in SPAD.neXt
+title: "737 EFIS"
+sidebar_position: 2
+---
+
+# 737 EFIS
+
+SPAD.neXt supports the left (captain) and the right (first officer) Cockpit-Simulator Boeing 737 EFIS control panel.
+They are usually chained behind the [737 MCP](./mcp.mdx); see [Cockpit-Simulator](./README.mdx) for chaining and the
+common settings. The device pages are **CS EFIS-L** and **CS EFIS-R**.
+
+## Inputs
+
+| Name | What it is |
+| --- | --- |
+| `E_MINS` | Minimums knob: selector **RADIO** / **BARO**, turning the knob, and pushing it (RST) |
+| `E_BARO` | Barometer knob: selector **INHG** / **HPA**, turning the knob, and pushing it (STD) |
+| `R_NDMODE` | Mode selector **APP**, **VOR**, **MAP**, **PLN**, and pushing it (CTR) |
+| `R_NDRANGE` | Range selector 5 to 640 nm, and pushing it (TFC) |
+| `I_VORADF1`, `I_VORADF2` | VOR/ADF switches 1 and 2: **VOR**, **OFF**, **ADF** |
+| `I_FPV`, `I_MTRS` | FPV and MTRS buttons |
+| `I_WXR`, `I_STA`, `I_WPT`, `I_ARPT`, `I_DATA`, `I_POS`, `I_TERR` | Map buttons |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:CS_EFIS_L_BRIGHTNESS`, `LOCAL:CS_EFIS_R_BRIGHTNESS` | 0–255 | Backlight of the left / right EFIS |
+
+The defaults for power on and power off are set in the SPAD.neXt settings under **Boeing EFIS**.
