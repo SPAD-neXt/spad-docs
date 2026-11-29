@@ -1,0 +1,77 @@
+---
+description: Skalarki A320 ECAM control panel, switching panel and weather radar in SPAD.neXt
+title: "ECAM"
+sidebar_position: 4
+---
+
+# ECAM
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki A320 ECAM control panel, the switching panel and the weather radar panel. The device
+page is **SKALARKI ECAM** with the tabs **ECAM**, **SWITCHING** and **WXRADAR**. For the setup see
+[Skalarki](./README.mdx).
+
+The setting **ECAM.RADAR** chooses the weather radar version: **V1**, **V2** or **disable**.
+
+## ECAM
+
+![ECAM](/img/skalarki/ecam-ecam.png)
+
+| Name | What it is |
+| --- | --- |
+| `A_PEDESTAL_ECAM_UPPERDISPLAY` | Knob or lever (axis) |
+| `A_PEDESTAL_ECAM_LOWERDISPLAY` | Knob or lever (axis) |
+| `I_PEDESTAL_ECAM_ALL` | Button |
+| `I_PEDESTAL_ECAM_APU` | Button; light `L_PEDESTAL_ECAM_APU` |
+| `I_PEDESTAL_ECAM_BLEED` | Button; light `L_PEDESTAL_ECAM_BLEED` |
+| `I_PEDESTAL_ECAM_CLR1` | Button; light `L_PEDESTAL_ECAM_CLR` |
+| `I_PEDESTAL_ECAM_CLR2` | Button; light `L_PEDESTAL_ECAM_CLR` |
+| `I_PEDESTAL_ECAM_COND` | Button; light `L_PEDESTAL_ECAM_COND` |
+| `I_PEDESTAL_ECAM_DOOR` | Button; light `L_PEDESTAL_ECAM_DOOR` |
+| `I_PEDESTAL_ECAM_ELEC` | Button; light `L_PEDESTAL_ECAM_ELEC` |
+| `I_PEDESTAL_ECAM_ENG` | Button; light `L_PEDESTAL_ECAM_ENG` |
+| `I_PEDESTAL_ECAM_FCTL` | Button; light `L_PEDESTAL_ECAM_FCTL` |
+| `I_PEDESTAL_ECAM_FUEL` | Button; light `L_PEDESTAL_ECAM_FUEL` |
+| `I_PEDESTAL_ECAM_HYD` | Button; light `L_PEDESTAL_ECAM_HYD` |
+| `I_PEDESTAL_ECAM_EMERCANCEL` | Button |
+| `I_PEDESTAL_ECAM_CABPRESS` | Button; light `L_PEDESTAL_ECAM_CABPRESS` |
+| `I_PEDESTAL_ECAM_RCL` | Button |
+| `I_PEDESTAL_ECAM_STS` | Button; light `L_PEDESTAL_ECAM_STS` |
+| `I_PEDESTAL_ECAM_TOCONFIG` | Button |
+| `I_PEDESTAL_ECAM_WHEEL` | Button; light `L_PEDESTAL_ECAM_WHEEL` |
+
+## SWITCHING
+
+![SWITCHING](/img/skalarki/ecam-switching.png)
+
+| Name | What it is |
+| --- | --- |
+| `I_PEDESTAL_ECAM_ATTHDG` | Selector: **CAPT**, **FO**, **NORM** |
+| `I_PEDESTAL_ECAM_AIRDATA` | Selector: **CAPT**, **FO**, **NORM** |
+| `I_PEDESTAL_ECAM_EISDMCXFR` | Selector: **CAPT**, **FO**, **NORM** |
+| `I_PEDESTAL_ECAM_ECAMNDXFR` | Selector: **CAPT**, **FO**, **NORM** |
+| `I_PEDESTAL_ECAM_DOORUNLOCK` | Button |
+
+## WXRADAR
+
+![WXRADAR](/img/skalarki/ecam-wxradar.png)
+
+| Name | What it is |
+| --- | --- |
+| `A_PEDESTAL_ECAM_RADARTILT` | Knob or lever (axis) |
+| `I_WXRADAR_MULTISCAN` | Switch; events **MAN**, **AUTO** |
+| `I_WXRADAR_GCS` | Switch; events **AUTO**, **OFF** |
+| `E_WXRADAR_GAIN` | Selector: **MIN**, **MINUS12**, **MINUS9**, **MINUS6**, **MINUS3**, **CAL**, **PLUS4**, **PLUS8**, **PLUS12**, **MAX** |
+| `E_WXRADAR_MODE` | Selector: **WX**, **WXT**, **TURB**, **MAP** |
+| `A_PEDESTAL_ECAM_RADARTILT` | Knob or lever (axis) |
+| `I_WXRADAR_SYS` | 3-position switch: **SYS1**, **OFF**, **SYS2** |
+| `I_WXRADAR_PWS` | Switch; events **AUTO**, **OFF** |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_ECAM_BACKLIGHT` | 0 / 1 | Backlight: 0 = off, any other value = on |
