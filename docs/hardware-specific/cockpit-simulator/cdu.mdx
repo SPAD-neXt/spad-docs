@@ -19,7 +19,27 @@ The CDU shows the CDU of the aircraft. Which aircraft are supported and what the
 
 ## Which CDU of the aircraft is shown
 
-The device variable `DEVICE:CMCDU_CDUINDEX` selects the CDU of the aircraft that the device shows:
+The easiest way is a reference snippet. It puts a start page on the device where you choose the CDU of the aircraft
+with the line select keys:
+
+| Snippet | For |
+| --- | --- |
+| #13165 | Boeing CDUs (737X, 737M, 747X, 777X and the first CDU) |
+| #13161 | 320A MCDU |
+
+On the start page **SPAD Menu**:
+
+| Key | Shows |
+| --- | --- |
+| `L1` | Left CDU (captain) |
+| `L2` | Right CDU (first officer) |
+| `L3` | Center CDU |
+| `R6` | **System Status**: whether the left and right CDU of the aircraft are available, CPU load, SPAD.neXt CPU load and the aircraft. `R6` again goes back |
+
+A CDU that the aircraft does not have, or that is not available yet, is shown greyed out. To come back to the start
+page from a CDU, hold the **MENU** key on the Boeing CDUs, or the unlabelled key `BTN_B16` on the 320A MCDU.
+
+For your own programming, the device variable `DEVICE:CMCDU_CDUINDEX` selects the CDU that the device shows:
 
 | Value | CDU |
 | --- | --- |
