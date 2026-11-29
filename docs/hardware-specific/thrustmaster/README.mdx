@@ -1,0 +1,41 @@
+---
+description: Thrustmaster TCA devices in SPAD.neXt – supported devices, device page and names
+title: "Thrustmaster"
+---
+
+# Thrustmaster
+
+SPAD.neXt supports these Thrustmaster devices:
+
+| Device | Page |
+| --- | --- |
+| TCA Quadrant Airbus edition (engines 1&2 or 3&4) with the add-ons | [TCA Quadrant Airbus](./tca-airbus.mdx) |
+| TCA Quadrant Boeing edition (1&2 or 3&4) | [TCA Quadrant Boeing](./tca-boeing.mdx) |
+| TCA Sidestick, TCA Yoke Boeing, TPR, T-Flight, Warthog and others | Standard joystick page: buttons and axes as the device reports them |
+
+Videos: [Thrustmaster TCA Q + Add-on](../../guides-and-videos/videos-device-specific/thrustmaster-tca-q-+-addon.mdx).
+If speed brake or flaps work the wrong way round, see
+[Common tasks](../../getting-started/common-tasks-and-issues/README.mdx).
+
+## Turning on the support
+
+The TCA devices are game controllers; SPAD.neXt finds them by itself. In the SPAD.neXt settings every game controller
+has its own switch, named after the device with **Support** at the end. It is on by default; turn it off if SPAD.neXt
+should leave the device alone.
+
+## The device page
+
+The devices are listed with the other game controllers. The device page of the TCA quadrants is split into **tabs** at
+the top, one per part of the device: the quadrant itself and each add-on. Click a tab, then click a lever, button or
+switch in the picture to program it. A tab without a picture lists its elements in groups (Buttons, Axes, …).
+
+**Online Snippets** loads ready-made programming for the device from the SPAD.neXt online snippets.
+
+## Names in the programming
+
+Elements keep the names of the device file, for example `BUTTON_3` for the left engine master switch. Several
+switches of the quadrant are combined into one element with positions, for example `ENGINEMODE` (**MODE_CRANK**,
+**MODE_NORM**, **MODE_IGNITION**) or `AUTOBRAKE`. Program the positions on that element.
+
+Each element also has a variable that starts with `LOCAL:JOY_`, the vendor and the product number of the device, for
+example `LOCAL:JOY_0X044F0X0407_X_AXIS` for the left thrust lever of the TCA Quadrant Airbus 1&2.

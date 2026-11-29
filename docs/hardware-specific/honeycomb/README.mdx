@@ -1,0 +1,36 @@
+---
+description: Honeycomb devices in SPAD.neXt – supported devices, device page and names
+title: "Honeycomb"
+---
+
+# Honeycomb
+
+SPAD.neXt supports these Honeycomb devices:
+
+| Device | Page |
+| --- | --- |
+| Bravo Throttle Quadrant | [Bravo](./bravo.mdx) |
+| Bravo Lite, Sierra | [Bravo Lite & Sierra](./bravo-lite-sierra.mdx) |
+| Alpha yoke, Charlie rudder pedals | Standard joystick page: buttons and axes as the device reports them |
+
+Videos for the Honeycomb devices are on [Honeycomb videos](../../guides-and-videos/videos-device-specific/honeycomb.mdx).
+
+## Turning on the support
+
+The Honeycomb devices are game controllers; SPAD.neXt finds them by itself. In the SPAD.neXt settings every game
+controller has its own switch, named after the device with **Support** at the end. It is on by default; turn it off if SPAD.neXt should leave the device alone.
+
+## The device page
+
+The devices are listed with the other game controllers. The device page of the Bravo is split into **tabs** at the top,
+one per part of the device (see [Bravo](./bravo.mdx)). Click a tab, then click a button, switch or lever in the picture
+to program it.
+
+* **Online Snippets** loads ready-made programming for the device from the SPAD.neXt online snippets.
+* **Virtual Power** (Bravo only) switches the lights of the device on and off together with the SPAD.neXt virtual power.
+
+## Names in the programming
+
+Elements keep the names of the device file, for example `BUTTON_1` for the HDG button of the Bravo or `X_AXIS` for its
+first throttle lever. Each element also has a variable that starts with `LOCAL:JOY_`, the vendor and the product number
+of the device, for example `LOCAL:JOY_0X294B0X1901_BUTTON_1` for `BUTTON_1` of the Bravo.

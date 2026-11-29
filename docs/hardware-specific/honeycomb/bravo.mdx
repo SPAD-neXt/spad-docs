@@ -1,0 +1,69 @@
+---
+description: Honeycomb Bravo Throttle Quadrant in SPAD.neXt – tabs, buttons, levers, lights and annunciators
+title: "Bravo"
+sidebar_position: 1
+---
+
+# Bravo Throttle Quadrant
+
+SPAD.neXt supports the Honeycomb Bravo Throttle Quadrant with its autopilot panel, switches, gear lights and
+annunciator panel. For the setup see [Honeycomb](./README.mdx).
+
+The device page has three tabs:
+
+| Tab | Content |
+| --- | --- |
+| **Throttle Quadrant** | Levers, reversers, detents, TO/GA and trim buttons, listed in groups (Buttons, Axes, …) |
+| **AP & Switches** | Picture of the autopilot panel: AP buttons, mode selector, encoder, gear lights, rocker switches, flaps switch |
+| **Annunciators** | The 14 annunciator lights |
+
+The page also has the switch **Virtual Power**: with virtual power off the lights of the Bravo are off.
+
+## Throttle Quadrant tab
+
+| Name | What it is |
+| --- | --- |
+| `X_AXIS`, `RZ_AXIS`, `RY_AXIS`, `RX_AXIS` | Levers for engine 1, 2, 3 and 4 |
+| `Y_AXIS` | Speed brake lever |
+| `Z_AXIS` | Flap lever |
+| `BUTTON_9` … `BUTTON_12` | Reversers of engine 1 to 4 |
+| `BUTTON_25` … `BUTTON_28` | Detents of the engine 1 to 4 levers |
+| `BUTTON_24` | Speed brake FLT detent |
+| `BUTTON_33` | Flap down |
+| `BUTTON_29` | TO/GA engine 1 (Boeing) |
+| `BUTTON_30`, `BUTTON_48` | TO/GA engines 1/2 and 3/4 (Airbus) |
+| `BUTTON_22`, `BUTTON_23` | Trim up and trim down |
+
+## AP & Switches tab
+
+| Name | What it is |
+| --- | --- |
+| `BUTTON_1` … `BUTTON_7` | Autopilot buttons HDG, NAV, APR, REV, ALT, V/S and IAS |
+| `BUTTON_8` | Autopilot (AP) button |
+| `BUTTON_17` … `BUTTON_21` | Autopilot mode selector: IAS, CRS, HDG, V/S, ALT. The page shows it as one knob |
+| `E_AP_ENCODER` | Autopilot encoder (right knob); turning it right and left are events of the encoder |
+| `BUTTON_34`, `BUTTON_36`, `BUTTON_38`, `BUTTON_40`, `BUTTON_42`, `BUTTON_44`, `BUTTON_46` | Rocker switches 1 to 7 |
+| `BUTTON_35`, `BUTTON_37`, `BUTTON_39`, `BUTTON_41`, `BUTTON_43`, `BUTTON_45`, `BUTTON_47` | The other position of rocker switches 1 to 7 |
+| `BUTTON_15`, `BUTTON_16` | Flaps switch: down and up |
+| `BUTTON_31` | Gear lever |
+
+### Lights
+
+| Name | Light |
+| --- | --- |
+| `BUTTON_1_LED` … `BUTTON_8_LED` | Lights of the autopilot buttons HDG, NAV, APR, REV, ALT, V/S, IAS and AP |
+| `GEAR_STATE_LEFT`, `GEAR_STATE_NOSE`, `GEAR_STATE_RIGHT` | Gear lights left, nose and right. Each one can be **Green**, **Red** or **Yellow** |
+
+## Annunciators tab
+
+Each annunciator is a light named `PLATE_` with row and position:
+
+| Row 1 | Name | Row 2 | Name |
+| --- | --- | --- | --- |
+| MASTER WARNING | `PLATE_1_1` | MASTER CAUTION | `PLATE_2_1` |
+| ENGINE FIRE | `PLATE_1_2` | VACUUM | `PLATE_2_2` |
+| LOW OIL PRESSURE | `PLATE_1_3` | LOW HYD PRESSURE | `PLATE_2_3` |
+| LOW FUEL PRESSURE | `PLATE_1_4` | AUX FUEL PUMP | `PLATE_2_4` |
+| ANTI ICE | `PLATE_1_5` | PARKING BRAKE | `PLATE_2_5` |
+| STARTER ENGAGED | `PLATE_1_6` | LOW VOLTS | `PLATE_2_6` |
+| APU | `PLATE_1_7` | DOOR | `PLATE_2_7` |
