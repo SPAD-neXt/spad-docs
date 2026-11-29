@@ -1,0 +1,63 @@
+---
+description: Skalarki A320 main instrument panel parts (gear, brakes, clock) in SPAD.neXt
+title: "MIP"
+sidebar_position: 3
+---
+
+# MIP
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki A320 main instrument panel parts: gear and brake panel and the clock. The device page
+is **SKALARKI MIP** with the tabs **CLOCK**, **EFISCS** and **MIP**. For the setup see [Skalarki](./README.mdx).
+
+## MIP
+
+![MIP](/img/skalarki/mip-mip.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_MIP_MIP_LDGGEARNOTDOWN` | Light NOT DOWN |
+| `L_MIP_MIP_GSCS` | Light GSCS (not shown on the device page) |
+| `L_MIP_MIP_GPWSCS` | Light GPWSCS (not shown on the device page) |
+| `L_MIP_MIP_GSFO` | Light GSFO (not shown on the device page) |
+| `L_MIP_MIP_GPWSFO` | Light GPWSFO (not shown on the device page) |
+| `UI_MIP_GEARLEFT` | Indicator (lights only); lights `L_MIP_MIP_LANDINGGEARLEFTUNLK` (UNLCK), `L_MIP_MIP_LANDINGGEARLEFTDOWN` (DOWN) |
+| `UI_MIP_GEARNOSE` | Indicator (lights only); lights `L_MIP_MIP_LANDINGGEARNOSEUNLK` (UNLCK), `L_MIP_MIP_LANDINGGEARNOSEDOWN` (DOWN) |
+| `UI_MIP_GEARRIGHT` | Indicator (lights only); lights `L_MIP_MIP_LANDINGGEARRIGHTUNLK` (UNLK), `L_MIP_MIP_LANDINGGEARRIGHTDOWN` (DOWN) |
+| `I_MIP_MIP_BRKFAN` | Button; lights `L_MIP_MIP_AUTOBRKFANHOT` (HOT), `L_MIP_MIP_AUTOBRKFAN` (ON) |
+| `I_MIP_MIP_AUTOBRAKELO` | Button; lights `L_MIP_MIP_AUTOBRKLODECEL` (DECEL), `L_MIP_MIP_AUTOBRKLO` (LO) |
+| `I_MIP_MIP_AUTOBRAKEMED` | Button; lights `L_MIP_MIP_AUTOBRKMEDDECEL` (DECEL), `L_MIP_MIP_AUTOBRKMED` (MED) |
+| `I_MIP_MIP_AUTOBRAKEMAX` | Button; lights `L_MIP_MIP_AUTOBRKMAXDECEL` (DECEL), `L_MIP_MIP_AUTOBRKMAX` (MAX) |
+| `I_MIP_MIP_ANTISKID` | Switch |
+| `I_MIP_MIP_GEAR` | Switch; events **GEAR_UP**, **GEAR_DOWN** |
+| `I_MIP_MIP_TERRAINONNDCS` | Button; light `L_MIP_MIP_TERRAINONNDCS` (ON) |
+| `I_MIP_MIP_TERRAINONNDFO` | Button; light `L_MIP_MIP_TERRAINONNDFO` (ON) |
+
+## CLOCK
+
+![CLOCK](/img/skalarki/mip-clock.png)
+
+| Name | What it is |
+| --- | --- |
+| `D_CLOCK_CHR` | Display |
+| `D_CLOCK_UTC` | Display |
+| `D_CLOCK_ET` | Display |
+
+## EFISCS
+
+![EFISCS](/img/skalarki/mip-efiscs.png)
+
+| Name | What it is |
+| --- | --- |
+| `E_CLOCK_CLOCKDATESET` | Knob (turned) |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_MIP_KORRY_BRIGHTNESS` | 0–255 | Brightness of the lights in the switches |
+
+The MIP has no backlight variable of its own.

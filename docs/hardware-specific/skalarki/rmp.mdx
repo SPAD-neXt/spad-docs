@@ -1,0 +1,43 @@
+---
+description: Skalarki A320 radio management panels in SPAD.neXt
+title: "RMP"
+sidebar_position: 7
+---
+
+# RMP
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports up to three Skalarki RMPs (**RMP1**, **RMP2** and **RMP3** in the settings). The device pages are
+**SKALARKI RMP1** to **SKALARKI RMP3**; all three have the same elements. Their variables start with
+`LOCAL:SKALARKI_RMP1_`, `LOCAL:SKALARKI_RMP2_` or `LOCAL:SKALARKI_RMP3_`. For the setup see [Skalarki](./README.mdx).
+
+`E_RMP_FREQ` is the frequency knob: turning the outer ring (MHz) and the inner ring (kHz) are events of this one knob.
+The RMP follows the virtual power of SPAD.neXt; `I_RMP_POWER` is the power switch of the RMP.
+
+## Elements
+
+![RMP](/img/skalarki/rmp.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_RMP_SEL` | Light |
+| `I_RMP_VHF1` | Button; light `L_RMP_VHF1` |
+| `I_RMP_VHF2` | Button; light `L_RMP_VHF2` |
+| `I_RMP_VHF3` | Button; light `L_RMP_VHF3` |
+| `I_RMP_HF1` | Button; light `L_RMP_HF1` |
+| `I_RMP_HF2` | Button; light `L_RMP_HF2` |
+| `I_RMP_AM` | Button; light `L_RMP_AM` |
+| `I_RMP_NAV` | Button; light `L_RMP_NAV` |
+| `I_RMP_VOR` | Button; light `L_RMP_VOR` |
+| `I_RMP_ILS` | Button; light `L_RMP_ILS` |
+| `I_RMP_MLS` | Button; light `L_RMP_MLS` |
+| `I_RMP_ADF` | Button; light `L_RMP_ADF` |
+| `I_RMP_BFO` | Button; light `L_RMP_BFO` |
+| `I_RMP_POWER` | Switch |
+| `I_RMP_SWAPSTBYACTIVE` | Button |
+| `E_RMP_FREQ` | Knob (turned); events **TUNER_INNER_CLOCKWISE**, **TUNER_INNER_COUNTERCLOCKWISE**, **TUNER_OUTER_CLOCKWISE**, **TUNER_OUTER_COUNTERCLOCKWISE** |
+| `D_RMP_ACTIVEFREQ` | Display |
+| `D_RMP_STBYFREQ` | Display |

@@ -1,0 +1,109 @@
+---
+description: Skalarki A320 glareshield (FCU, EFIS, warning panels) in SPAD.neXt
+title: "Glareshield"
+sidebar_position: 2
+---
+
+# Glareshield
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki A320 glareshield: FCU, the two EFIS panels and the warning panels left and right
+(WINGS). The device page is **SKALARKI GLARE** with the tabs **EFISCS**, **FCU**, **EFISFO** and **WINGS**; it starts
+with **FCU**. For the setup see [Skalarki](./README.mdx).
+
+## FCU
+
+![FCU](/img/skalarki/glare-fcu.png)
+
+| Name | What it is |
+| --- | --- |
+| `E_GLARE_FCU_SPD`, `E_GLARE_FCU_HDG`, `E_GLARE_FCU_ALTITUDE`, `E_GLARE_FCU_VS` | Knobs for speed, heading, altitude and vertical speed |
+| `E_GLARE_FCU_SPD` **SPEEDPUSH**, **SPEEDPULL** | Pushing and pulling the speed knob (`HDG`: **HEADINGPUSH**, **HEADINGPULL**; `ALTITUDE`: **ALTITUDEPUSH**, **ALTITUDEPULL**; `VS`: **VSPUSH**, **VSPULL**) |
+| `E_GLARE_FCU_ALTITUDE` **ALTITUDECHANGE100**, **ALTITUDECHANGE1000** | Altitude step switch 100 / 1000 |
+| `I_GLARE_FCU_AP1`, `I_GLARE_FCU_AP2`, `I_GLARE_FCU_ATHR` | Autopilot 1 / 2 and autothrust buttons |
+| `I_GLARE_FCU_LOC`, `I_GLARE_FCU_APPR`, `I_GLARE_FCU_EXPED` | LOC, APPR and EXPED buttons |
+| `I_GLARE_FCU_SPDMACH`, `I_GLARE_FCU_HDGVSTRKFPA`, `I_GLARE_FCU_METRICALT` | SPD/MACH, HDG-V/S / TRK-FPA and metric altitude buttons |
+| `D_GLARE_FCU_SPD`, `D_GLARE_FCU_HDG`, `D_GLARE_FCU_ALT`, `D_GLARE_FCU_VS` | Displays speed, heading, altitude, vertical speed |
+| `L_GLARE_FCU_AP1`, `L_GLARE_FCU_AP2`, `L_GLARE_FCU_ATHR`, `L_GLARE_FCU_LOC`, `L_GLARE_FCU_APPR`, `L_GLARE_FCU_EXPED` | The light in the button of the same name |
+| `L_GLARE_FCU_SPD`, `L_GLARE_FCU_MACH`, `L_GLARE_FCU_HDG`, `L_GLARE_FCU_TRK`, `L_GLARE_FCU_LAT`, `L_GLARE_FCU_HDGVS`, `L_GLARE_FCU_TRKFPA`, `L_GLARE_FCU_ALT`, `L_GLARE_FCU_ALTLVLCH`, `L_GLARE_FCU_VS`, `L_GLARE_FCU_FPA` | Labels in the displays |
+| `L_GLARE_FCU_AIRSPEEDDOT`, `L_GLARE_FCU_HDGDOT`, `L_GLARE_FCU_LATDOT`, `L_GLARE_FCU_ALTDOT` | Managed mode dots |
+
+## EFISCS
+
+![EFISCS](/img/skalarki/glare-efiscs.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_GLARE_EFISCS_QFE` | Light |
+| `L_GLARE_EFISCS_QNH` | Light |
+| `E_GLARE_EFISCS_ALTPRESSURE` | Knob (turned): **QNHMB**, **QNHINHG**, **KOHLSMANPULL**, **KOHLSMANPUSH** |
+| `D_GLARE_EFISCS_ALTPRESSURE` | Display |
+| `I_GLARE_EFISCS_CSTR` | Button; light `L_GLARE_EFISCS_CSTR` |
+| `I_GLARE_EFISCS_WPT` | Button; light `L_GLARE_EFISCS_WPT` |
+| `I_GLARE_EFISCS_VORD` | Button; light `L_GLARE_EFISCS_VORD` |
+| `I_GLARE_EFISCS_NDB` | Button; light `L_GLARE_EFISCS_NDB` |
+| `I_GLARE_EFISCS_ARPT` | Button; light `L_GLARE_EFISCS_ARPT` |
+| `I_GLARE_EFISCS_FD` | Button; light `L_GLARE_EFISCS_FD` |
+| `I_GLARE_EFISCS_ILS` | Button; light `L_GLARE_EFISCS_ILS` |
+| `E_GLARE_EFISCS_NDMODE` | Selector: **NDILSMODE**, **NDVORMODE**, **NDNAVMODE**, **NDARCMODE**, **NDPLANMODE** |
+| `E_GLARE_EFISCS_NDRANGE` | Selector: **NDRANGE10**, **NDRANGE20**, **NDRANGE40**, **NDRANGE80**, **NDRANGE160**, **NDRANGE320** |
+| `E_GLARE_EFISCS_VORADF1` | 3-position switch: **NAV1ADF**, **NAV1OFF**, **NAV1VOR** |
+| `E_GLARE_EFISCS_VORADF2` | 3-position switch: **NAV2ADF**, **NAV2OFF**, **NAV2VOR** |
+
+## EFISFO
+
+![EFISFO](/img/skalarki/glare-efisfo.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_GLARE_EFISFO_QFE` | Light |
+| `L_GLARE_EFISFO_QNH` | Light |
+| `E_GLARE_EFISFO_ALTPRESSURE` | Knob (turned): **QNHMB**, **QNHINHG**, **KOHLSMANPULL**, **KOHLSMANPUSH** |
+| `D_GLARE_EFISFO_ALTPRESSURE` | Display |
+| `I_GLARE_EFISFO_CSTR` | Button; light `L_GLARE_EFISFO_CSTR` |
+| `I_GLARE_EFISFO_WPT` | Button; light `L_GLARE_EFISFO_WPT` |
+| `I_GLARE_EFISFO_VORD` | Button; light `L_GLARE_EFISFO_VORD` |
+| `I_GLARE_EFISFO_NDB` | Button; light `L_GLARE_EFISFO_NDB` |
+| `I_GLARE_EFISFO_ARPT` | Button; light `L_GLARE_EFISFO_ARPT` |
+| `I_GLARE_EFISFO_FD` | Button; light `L_GLARE_EFISFO_FD` |
+| `I_GLARE_EFISFO_ILS` | Button; light `L_GLARE_EFISFO_ILS` |
+| `E_GLARE_EFISFO_NDMODE` | Selector: **NDILSMODE**, **NDVORMODE**, **NDNAVMODE**, **NDARCMODE**, **NDPLANMODE** |
+| `E_GLARE_EFISFO_NDRANGE` | Selector: **NDRANGE10**, **NDRANGE20**, **NDRANGE40**, **NDRANGE80**, **NDRANGE160**, **NDRANGE320** |
+| `E_GLARE_EFISFO_VORADF1` | 3-position switch: **NAV1ADF**, **NAV1OFF**, **NAV1VOR** |
+| `E_GLARE_EFISFO_VORADF2` | 3-position switch: **NAV2ADF**, **NAV2OFF**, **NAV2VOR** |
+
+## WINGS
+
+![WINGS](/img/skalarki/glare-wings.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_GLARE_WINGS_SIDESTICKPRIORITYARROWCS` | Light |
+| `L_GLARE_WINGS_SIDESTICKPRIORITYARROWFO` | Light |
+| `I_GLARE_WINGS_AUTOLANDCS` | Button; light `L_GLARE_WINGS_CSAUTOLAND` |
+| `I_GLARE_WINGS_CHRONOCS` | Button |
+| `I_GLARE_WINGS_MASTERCAUTIONCS` | Button; light `L_GLARE_WINGS_CSMASTERCAUTION` |
+| `I_GLARE_WINGS_MASTERWARNINGCS` | Button; light `L_GLARE_WINGS_CSMASTERWARNING` |
+| `I_GLARE_WINGS_SIDESTICKPRIORITYCS` | Button; light `L_GLARE_WINGS_SIDESTICKPRIORITYCS` |
+| `I_GLARE_WINGS_AUTOLANDFO` | Button; light `L_GLARE_WINGS_FOAUTOLAND` |
+| `I_GLARE_WINGS_CHRONOFO` | Button |
+| `I_GLARE_WINGS_MASTERCAUTIONFO` | Button; light `L_GLARE_WINGS_FOMASTERCAUTION` |
+| `I_GLARE_WINGS_MASTERWARNINGFO` | Button; light `L_GLARE_WINGS_FOMASTERWARNING` |
+| `I_GLARE_WINGS_SIDESTICKPRIORITYFO` | Button; light `L_GLARE_WINGS_SIDESTICKPRIORITYFO` |
+| `L_GLARE_WINGS_CSMASTERCAUTIONUP` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_CSMASTERCAUTIONDOWN` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_CSMASTERWARNINGUP` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_CSMASTERWARNINGDOWN` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_FOMASTERCAUTIONUP` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_FOMASTERCAUTIONDOWN` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_FOMASTERWARNINGUP` | Light (not shown on the device page) |
+| `L_GLARE_WINGS_FOMASTERWARNINGDOWN` | Light (not shown on the device page) |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_GLARE_BACKLIGHT` | 0 / 1 | Backlight of the glareshield: 0 = off, any other value = on |

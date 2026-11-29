@@ -1,0 +1,58 @@
+---
+description: Skalarki A320 audio control panels in SPAD.neXt
+title: "ACP"
+sidebar_position: 8
+---
+
+# ACP
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports up to three Skalarki ACPs (**ACP1**, **ACP2** and **ACP3** in the settings). The device pages are
+**SKALARKI ACP1** to **SKALARKI ACP3**; all three have the same elements. Their variables start with
+`LOCAL:SKALARKI_ACP1_`, `LOCAL:SKALARKI_ACP2_` or `LOCAL:SKALARKI_ACP3_`. The volume knobs are axes (`A_ACP_…VOLUME`).
+For the setup see [Skalarki](./README.mdx).
+
+## Elements
+
+![ACP](/img/skalarki/acp.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_ACP_VHF1CALL` | Light (not shown on the device page) |
+| `L_ACP_VHF2CALL` | Light (not shown on the device page) |
+| `L_ACP_VHF3CALL` | Light (not shown on the device page) |
+| `L_ACP_HF1CALL` | Light (not shown on the device page) |
+| `L_ACP_HF2CALL` | Light (not shown on the device page) |
+| `L_ACP_INTMECH` | Light (not shown on the device page) |
+| `L_ACP_CABATT` | Light (not shown on the device page) |
+| `L_ACP_ONVOICE` | Light (not shown on the device page) |
+| `L_ACP_RESET` | Light (not shown on the device page) |
+| `I_ACP_VHF1CALL` | Button; light `L_ACP_VHF1DASH` |
+| `A_ACP_VHF1VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_VHF1POT` |
+| `I_ACP_VHF2CALL` | Button; light `L_ACP_VHF2DASH` |
+| `A_ACP_VHF2VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_VHF2POT` |
+| `I_ACP_VHF3CALL` | Button; light `L_ACP_VHF3DASH` |
+| `A_ACP_VHF3VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_VHF3POT` |
+| `I_ACP_HF1CALL` | Button; light `L_ACP_HF1DASH` |
+| `A_ACP_HF1VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_HF1POT` |
+| `I_ACP_HF2CALL` | Button; light `L_ACP_HF2DASH` |
+| `A_ACP_HF2VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_HF2POT` |
+| `I_ACP_INTMECH` | Button; light `L_ACP_INTDASH` |
+| `A_ACP_INTVOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_INTPOT` |
+| `I_ACP_CABATT` | Button; light `L_ACP_CABDASH` |
+| `A_ACP_CABVOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_CABPOT` |
+| `I_INTRAD` | 3-position switch: **NORM**, **RAD**, **INT** |
+| `I_ACP_ONVOICE` | Button; light `L_ACP_ONVOICEDASH` |
+| `I_ACP_RESET` | Button |
+| `A_ACP_PAVOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_PAPOT` |
+| `I_ACP_PACALL` | Button; light `L_ACP_PADASH` |
+| `A_ACP_VOR1VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_VOR1POT` |
+| `A_ACP_VOR2VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_VOR2POT` |
+| `A_ACP_MKRVOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_MKRPOT` |
+| `A_ACP_ILSVOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_ILSPOT` |
+| `A_ACP_MLSVOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_MLSPOT` |
+| `A_ACP_ADF1VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_ADF1POT` |
+| `A_ACP_ADF2VOLUME` | Knob or lever (axis); events **VOLUMEON**, **VOLUMEOFF**; light `L_ACP_ADF2POT` |

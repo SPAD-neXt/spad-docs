@@ -1,0 +1,42 @@
+---
+description: Skalarki A320 throttle quadrant in SPAD.neXt
+title: "Throttle Quadrant"
+sidebar_position: 5
+---
+
+# Throttle Quadrant
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki A320 throttle quadrant with the motorised trim wheel. The device page is
+**SKALARKI TQ**. For the setup see [Skalarki](./README.mdx).
+
+## Elements
+
+![TQ](/img/skalarki/tq.png)
+
+| Name | What it is |
+| --- | --- |
+| `UI_PEDESTAL_TQ_ENG1` | Indicator (lights only); lights `L_PEDESTAL_TQ_ENG1FAULT`, `L_PEDESTAL_TQ_ENG1FIRE` |
+| `UI_PEDESTAL_TQ_ENG2` | Indicator (lights only); lights `L_PEDESTAL_TQ_ENG2FAULT`, `L_PEDESTAL_TQ_ENG2FIRE` |
+| `I_PEDESTAL_TQ_ENG1MASTERSWITCH` | Switch |
+| `I_PEDESTAL_TQ_ENG2MASTERSWITCH` | Switch |
+| `I_PEDESTAL_TQ_ENGSTART` | Selector: **CRANK**, **NORM**, **IGN** |
+| `A_PEDESTAL_TQ_ELEVATORTRIMANALOG` | Knob or lever (axis) |
+| `A_PEDESTAL_TQ_ENG1LEVER` | Knob or lever (axis) |
+| `A_PEDESTAL_TQ_ENG2LEVER` | Knob or lever (axis) |
+
+## Trim wheel
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_TQ_TRIMWHEEL_MANUALMODE` | 0 / 1 | 1 = the wheel is not driven by the motor; 0 = the motor turns the wheel to `TRIMWHEEL_POSITION` |
+| `LOCAL:SKALARKI_TQ_TRIMWHEEL_POSITION` | -400 to 1350 | Position the motor turns the wheel to |
+| `LOCAL:SKALARKI_TQ_TRIMWHEEL_SPEED` | 1–31 | Speed of the motor (default 20) |
+
+### Example: let the trim wheel follow the aircraft
+
+Set `TRIMWHEEL_MANUALMODE` to 0 and write the aircraft's elevator trim, scaled to the range -400 to 1350, to
+`TRIMWHEEL_POSITION` whenever it changes.

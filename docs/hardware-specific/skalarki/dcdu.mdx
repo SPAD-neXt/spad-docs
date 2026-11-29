@@ -1,0 +1,56 @@
+---
+description: Skalarki A320 DCDU in SPAD.neXt
+title: "DCDU"
+sidebar_position: 11
+---
+
+# DCDU
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki DCDU of the captain and of the first officer (**DCDUCS** and **DCDUFO** in the
+settings). The device pages are **SKALARKI DCDUCS** and **SKALARKI DCDUFO**; both have the same elements. For the setup
+see [Skalarki](./README.mdx).
+
+## Elements
+
+![DCDU](/img/skalarki/dcdu.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_DCDUCS_ATC` | Light DCDUCS_ATC (not shown on the device page) |
+| `L_DCDUCS_MSG` | Light DCDUCS_MSG (not shown on the device page) |
+| `D_HEADERLEFT` | Display |
+| `D_HEADERRIGHT` | Display |
+| `D_LINE1` | Display |
+| `D_LINE2` | Display |
+| `D_LINE3` | Display |
+| `D_LINE4` | Display |
+| `D_LINE5` | Display |
+| `D_LSK1` | Display |
+| `D_LSK2` | Display |
+| `D_INFO1` | Display |
+| `D_INFO2` | Display |
+| `D_INFO3` | Display |
+| `D_LSK3` | Display |
+| `D_LSK4` | Display |
+| `I_DCDU_BRT` | Button |
+| `I_DCDU_DIM` | Button |
+| `I_DCDU_MSG_MINUS` | Button |
+| `I_DCDU_MSG_PLUS` | Button |
+| `I_DCDU_PRINT` | Button |
+| `I_DCDU_PGE_MINUS` | Button |
+| `I_DCDU_PGE_PLUS` | Button |
+| `I_DCDU_LSK1` | Button |
+| `I_DCDU_LSK2` | Button |
+| `I_DCDU_RSK1` | Button |
+| `I_DCDU_RSK2` | Button |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_DCDUCS_BACKLIGHT` (`DCDUFO`) | 0 / 1 | Backlight: 0 = off, any other value = on |
+| `LOCAL:SKALARKI_DCDUCS_BACKLIGHTDIMMER` (`DCDUFO`) | 0–255 | Brightness of the backlight while it is on (default 128) |

@@ -1,0 +1,341 @@
+---
+description: Skalarki A320 overhead panel in SPAD.neXt
+title: "Overhead"
+sidebar_position: 1
+---
+
+# Overhead
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki A320 overhead. The device page is **SKALARKI OVERHEAD**. For the setup see
+[Skalarki](./README.mdx).
+
+The overhead has many parts, so the device page shows one **panel** at a time. It starts with **ELEC**; choose another
+panel with the button **Panels** on the right:
+
+| Panel | What it shows |
+| --- | --- |
+| ELEC | Electrical panel |
+| C_SIDE | Captain side: ADIRS, EMER ELEC PWR, GPWS, RCDR, OXYGEN, CALLS, EVAC, FLT CTL (captain), wiper and rain repellent |
+| FO_SIDE | First officer side: FLT CTL (first officer), cargo heat and cargo smoke, ventilation, engine, wiper and rain repellent |
+| FIRE | Engine and APU fire panel |
+| HYD | Hydraulic and fuel panels |
+| AIRCOND | Air conditioning panel |
+| LIGHTS | Anti ice, probe and window heat, cabin pressure, exterior and interior lights, APU, signs |
+| ADIRS | IR OFF lights |
+| ADIRSXTRA | ADIRS display and keypad with the DATA and SYS selectors |
+| CALLS | CALL ALL switch of the desktop overhead |
+| AFT | Aft overhead lights |
+| PUSHBACK, REFUEL, UNKNOWN | Small panels with single elements |
+
+Switches with lights in them (Korry switches) are listed once; the table names their lights. A light listed alone is
+a separate light on the panel.
+
+## ELEC
+
+![ELEC](/img/skalarki/overhead-elec.png)
+
+| Name | What it is |
+| --- | --- |
+| `D_OVHD_ELEC_BAT1` | Display |
+| `D_OVHD_ELEC_BAT2` | Display |
+| `I_OVHD_ELEC_ACESSFEED` | Switch; lights `L_OVHD_ELEC_ACESSFEEDFAULT` (FAULT), `L_OVHD_ELEC_ACESSFEEDALTN` (ALTN) |
+| `I_OVHD_ELEC_APUGEN` | Switch; lights `L_OVHD_ELEC_APUGENFAULT` (FAULT), `L_OVHD_ELEC_APUGENOFF` (OFF) |
+| `I_OVHD_ELEC_BAT1` | Switch; lights `L_OVHD_ELEC_BAT1FAULT` (FAULT), `L_OVHD_ELEC_BAT1OFF` (OFF) |
+| `I_OVHD_ELEC_BAT2` | Switch; lights `L_OVHD_ELEC_BAT2FAULT` (FAULT), `L_OVHD_ELEC_BAT2OFF` (OFF) |
+| `I_OVHD_ELEC_BUSTIE` | Switch; light `L_OVHD_ELEC_BUSTIEOFF` (OFF) |
+| `I_OVHD_ELEC_EXTPWR` | Button; lights `L_OVHD_ELEC_EXTPWRAVAIL` (AVAIL), `L_OVHD_ELEC_EXTPWRON` (ON) |
+| `I_OVHD_ELEC_GALLEY` | Switch; lights `L_OVHD_ELEC_GALLEYSHEDFAULT` (FAULT), `L_OVHD_ELEC_GALLEYSHEDOFF` (OFF) |
+| `I_OVHD_ELEC_GEN1` | Switch; lights `L_OVHD_ELEC_GEN1FAULT` (FAULT), `L_OVHD_ELEC_GEN1OFF` (OFF) |
+| `I_OVHD_ELEC_GEN2` | Switch; lights `L_OVHD_ELEC_GEN2FAULT` (FAULT), `L_OVHD_ELEC_GEN2OFF` (OFF) |
+| `I_OVHD_ELEC_IDG1` | Button; light `L_OVHD_ELEC_IDG1FAULT` (FAULT) |
+| `I_OVHD_ELEC_IDG2` | Button; light `L_OVHD_ELEC_IDG2FAULT` (FAULT) |
+
+## C_SIDE
+
+![C_SIDE](/img/skalarki/overhead-cside.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_OVHD_ADIRS_ONBAT` | Light |
+| `UI_OVHD_ADIRS_ADR1` | Indicator (lights only); lights `L_OVHD_ADIRS_ADIRU1FAULT` (FAULT), `L_OVHD_ADIRS_ADIRU1ALIGN` (ALIGN) |
+| `UI_OVHD_ADIRS_ADR2` | Indicator (lights only); lights `L_OVHD_ADIRS_ADIRU2FAULT` (FAULT), `L_OVHD_ADIRS_ADIRU2ALIGN` (ALIGN) |
+| `UI_OVHD_ADIRS_ADR3` | Indicator (lights only); lights `L_OVHD_ADIRS_ADIRU3FAULT` (FAULT), `L_OVHD_ADIRS_ADIRU3ALIGN` (ALIGN) |
+| `I_OVHD_ADIRS_IR1` | Selector: **OFF**, **ATT**, **NAV** |
+| `I_OVHD_ADIRS_IR2` | Selector: **OFF**, **ATT**, **NAV** |
+| `I_OVHD_ADIRS_IR3` | Selector: **OFF**, **ATT**, **NAV** |
+| `I_OVHD_ADIRS_ADR1` | Button; lights `L_OVHD_ADIRS_ADR1FAULT` (FAULT), `L_OVHD_ADIRS_ADR1OFF` (OFF) |
+| `I_OVHD_ADIRS_ADR2` | Button; lights `L_OVHD_ADIRS_ADR2FAULT` (FAULT), `L_OVHD_ADIRS_ADR2OFF` (OFF) |
+| `I_OVHD_ADIRS_ADR3` | Button; lights `L_OVHD_ADIRS_ADR3FAULT` (FAULT), `L_OVHD_ADIRS_ADR3OFF` (OFF) |
+| `I_OVHD_CALLS_AFT` | Button |
+| `I_OVHD_CALLS_EMER` | Switch; lights `L_OVHD_CALLS_EMERCALL` (CALL), `L_OVHD_CALLS_EMERON` (ON) |
+| `I_OVHD_CALLS_FWD` | Button |
+| `I_OVHD_CALLS_ALL` | Button |
+| `I_OVHD_CALLS_MECH` | Button |
+| `I_OVHD_EMERELEC_EMERGENTEST` | Button; lights `L_OVHD_EMERELEC_EMERGENTESTFAULT` (FAULT), `L_OVHD_EMERELEC_EMERGENTESTON` (ON) |
+| `I_OVHD_EMERELEC_GEN1LINE` | Switch; lights `L_OVHD_EMERELEC_GEN1LINESMOKE` (SMOKE), `L_OVHD_EMERELEC_GEN1LINEOFF` (OFF) |
+| `I_OVHD_EMERELEC_MANON` | Button |
+| `I_OVHD_EMERELEC_RATEMERGEN` | Switch; light `L_OVHD_EMERELEC_RATEMERGENFAULT` (FAULT) |
+| `I_OVHD_EVAC_COMMAND` | Switch; lights `L_OVHD_EVAC_COMMANDON` (ON), `L_OVHD_EVAC_COMMANDEVAC` (EVAC) |
+| `I_OVHD_EVAC_HORNSHUTOFF` | Button |
+| `I_OVHD_EVAC_CAPT` | Switch |
+| `I_OVHD_FCTL_ELAC1` | Switch; lights `L_OVHD_FCTL_ELAC1FAULT` (FAULT), `L_OVHD_FCTL_ELAC1OFF` (OFF) |
+| `I_OVHD_FCTL_FAC1` | Switch; lights `L_OVHD_FCTL_FAC1FAULT` (FAULT), `L_OVHD_FCTL_FAC1OFF` (OFF) |
+| `I_OVHD_FCTL_SEC1` | Switch; lights `L_OVHD_FCTL_SEC1FAULT` (FAULT), `L_OVHD_FCTL_SEC1OFF` (OFF) |
+| `I_OVHD_GPWS_FLAPMODE` | Switch; light `L_OVHD_GPWS_FLAPMODEOFF` (OFF) |
+| `I_OVHD_GPWS_GSMODE` | Switch; light `L_OVHD_GPWS_GSOFF` |
+| `I_OVHD_GPWS_LDGFLAP3` | Switch; light `L_OVHD_GPWS_LDGFLAP3` |
+| `I_OVHD_GPWS_SYS` | Switch; lights `L_OVHD_GPWS_SYSFAULT` (FAULT), `L_OVHD_GPWS_SYSOFF` (OFF) |
+| `I_OVHD_GPWS_TERR` | Switch; lights `L_OVHD_GPWS_TERRFAULT` (FAULT), `L_OVHD_GPWS_TERROFF` (OFF) |
+| `I_OVHD_OXYGEN_MASKMANON` | Button; lights `L_OVHD_OXYGEN_MASKMANONFAULT` (FAULT), `L_OVHD_OXYGEN_MASKMAN` (ON) |
+| `I_OVHD_OXYGEN_PASSENGER` | Switch; light `L_OVHD_OXYGEN_PASSENGERSYS` (SYS) |
+| `I_OVHD_OXYGEN_CREWSUPPLY` | Switch; light `L_OVHD_OXYGEN_CREWSUPPLYOFF` (OFF) |
+| `I_OVHD_OXYGEN_HIGHALTLANDING` | Switch; light `L_OVHD_OXYGEN_HIGHALTLANDING` (HIGHALT) |
+| `I_OVHD_RCDR_CVRERASE` | Button |
+| `I_OVHD_RCDR_CVRTEST` | Button |
+| `I_OVHD_RCDR_GNDCTL` | Switch; light `L_OVHD_RCDR_GNDCTL` |
+| `I_OVHD_WIPERS_RAINRPLNTCS` | Button |
+| `I_OVHD_WIPERS_WIPERCS` | Selector: **OFF**, **SLOW**, **FAST** |
+
+## FO_SIDE
+
+![FO_SIDE](/img/skalarki/overhead-foside.png)
+
+| Name | What it is |
+| --- | --- |
+| `A_OVHD_CARGOHEAT_AFTCARGOTEMPERATURE` | Knob or lever (axis) |
+| `A_OVHD_CARGOHEAT_FWDCARGOTEMPERATURE` | Knob or lever (axis) |
+| `I_OVHD_CARGOHEAT_AFTISOLVALVE` | Switch; lights `L_OVHD_CARGOHEAT_AFTISOLVALVEOFF` (OFF), `L_OVHD_CARGOHEAT_AFTISOLVALVEFAULT` (FAULT) |
+| `I_OVHD_CARGOHEAT_FWDISOLVALVE` | Switch; lights `L_OVHD_CARGOHEAT_FWDISOLVALVEOFF` (OFF), `L_OVHD_CARGOHEAT_FWDISOLVALVEFAULT` (FAULT) |
+| `I_OVHD_CARGOHEAT_HOTAIR` | Switch; lights `L_OVHD_CARGOHEAT_HOTAIROFF` (OFF), `L_OVHD_CARGOHEAT_HOTAIRFAULT` (FAULT) |
+| `I_OVHD_CARGOSMOKE_FWDDISCH` | Button; lights `L_OVHD_CARGOSMOKE_FWDDISCHFAULT` (FAULT), `L_OVHD_CARGOSMOKE_FWDDISCHON` (ON) |
+| `I_OVHD_CARGOSMOKE_FWD` | Button; lights `L_OVHD_CARGOSMOKE_FWDSMOKE` (SMOKE), `L_OVHD_CARGOSMOKE_FWDDISCH` (DISCH) |
+| `I_OVHD_CARGOSMOKE_TEST` | Button |
+| `I_OVHD_CARGOSMOKE_AFT` | Button; lights `L_OVHD_CARGOSMOKE_AFTSMOKE` (SMOKE), `L_OVHD_CARGOSMOKE_AFTSMOKEDISCH` (DISCH) |
+| `I_OVHD_CARGOSMOKE_AFTDISCH` | Button; lights `L_OVHD_CARGOSMOKE_AFTDISCHFAULT` (FAULT), `L_OVHD_CARGOSMOKE_AFTDISCHON` (ON) |
+| `I_OVHD_FCTL_ELAC2` | Switch; lights `L_OVHD_FCTL_ELAC2FAULT` (FAULT), `L_OVHD_FCTL_ELAC2OFF` (OFF) |
+| `I_OVHD_FCTL_SEC2` | Switch; lights `L_OVHD_FCTL_SEC2FAULT` (FAULT), `L_OVHD_FCTL_SEC2OFF` (OFF) |
+| `I_OVHD_FCTL_SEC3` | Switch; lights `L_OVHD_FCTL_SEC3FAULT` (FAULT), `L_OVHD_FCTL_SEC3OFF` (OFF) |
+| `I_OVHD_FCTL_FAC2` | Switch; lights `L_OVHD_FCTL_FAC2FAULT` (FAULT), `L_OVHD_FCTL_FAC2OFF` (OFF) |
+| `I_OVHD_VENTILATION_BLOWER` | Switch; lights `L_OVHD_VENTILATION_BLOWERFAULT` (FAULT), `L_OVHD_VENTILATION_BLOWEROVRD` (OVRD) |
+| `I_OVHD_VENTILATION_EXTRACT` | Switch; lights `L_OVHD_VENTILATION_EXTRACTFAULT` (FAULT), `L_OVHD_VENTILATION_EXTRACT` (OVRD) |
+| `I_OVHD_VENTILATION_CABFANS` | Switch; light `L_OVHD_VENTILATION_CABFANSOFF` (OFF) |
+| `I_OVHD_ENG_ENG1MANSTART` | Switch; light `L_OVHD_ENG_ENG1MANSTART` (ON) |
+| `I_OVHD_ENG_ENG2MANSTART` | Switch; light `L_OVHD_ENG_ENG2MANSTART` (ON) |
+| `I_OVHD_ENG_ENG1N1MODE` | Switch; light `L_OVHD_ENG_ENG1N1MODE` (ON) |
+| `I_OVHD_ENG_ENG2N1MODE` | Switch; light `L_OVHD_ENG_ENG2N1MODE` (ON) |
+| `I_OVHD_WIPERS_WIPERFO` | Selector: **OFF**, **SLOW**, **FAST** |
+| `I_OVHD_WIPERS_RAINRPLNTFO` | Button |
+
+## FIRE
+
+![FIRE](/img/skalarki/overhead-fire.png)
+
+| Name | What it is |
+| --- | --- |
+| `I_OVHD_FIRE_APUAGENT` | Button; lights `L_OVHD_FIRE_APUAGENTSQUIB` (SQUIB), `L_OVHD_FIRE_APUAGENTDISCH` (DISCH) |
+| `I_OVHD_FIRE_APUFIREDOWN` | Switch; light `L_OVHD_FIRE_APUFIRE` |
+| `I_OVHD_FIRE_APUFIREUP` | Switch (not shown on the device page) |
+| `I_OVHD_FIRE_APUFIRETEST` | Button |
+| `I_OVHD_FIRE_ENG1FIREDOWN` | Switch; light `L_OVHD_FIRE_ENG1FIRE` |
+| `I_OVHD_FIRE_ENG1FIREUP` | Switch (not shown on the device page) |
+| `I_OVHD_FIRE_ENG1AGENT1` | Button; lights `L_OVHD_FIRE_ENG1AGENT1SQUIB` (SQUIB), `L_OVHD_FIRE_ENG1AGENT1DISCH` (DISCH) |
+| `I_OVHD_FIRE_ENG1AGENT2` | Button; lights `L_OVHD_FIRE_ENG1AGENT2DISCH` (DISCH), `L_OVHD_FIRE_ENG1AGENT2SQUIB` (SQUIB) |
+| `I_OVHD_FIRE_ENG1FIRETEST` | Button |
+| `I_OVHD_FIRE_ENG2AGENT1` | Button; lights `L_OVHD_FIRE_ENG2AGENT1SQUIB` (SQUIB), `L_OVHD_FIRE_ENG2AGENT1DISCH` (DISCH) |
+| `I_OVHD_FIRE_ENG2AGENT2` | Button; lights `L_OVHD_FIRE_ENG2AGENT2SQUIB` (SQUIB), `L_OVHD_FIRE_ENG2AGENT2DISCH` (DISCH) |
+| `I_OVHD_FIRE_ENG2FIREDOWN` | Switch; light `L_OVHD_FIRE_ENG2FIRE` |
+| `I_OVHD_FIRE_ENG2FIREUP` | Switch (not shown on the device page) |
+| `I_OVHD_FIRE_ENG2FIRE` | Switch; light `L_OVHD_FIRE_ENG2FIRE` (not shown on the device page) |
+| `I_OVHD_FIRE_ENG2FIRETEST` | Button |
+
+## HYD
+
+![HYD](/img/skalarki/overhead-hyd.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_OVHD_HYD_RATMANFAULT` | Light FAULT (not shown on the device page) |
+| `I_OVHD_HYD_BLUEELECPUMP` | Switch; lights `L_OVHD_HYD_BLUEELECPUMPFAULT` (FAULT), `L_OVHD_HYD_BLUEELECPUMPOFF` (OFF) |
+| `I_OVHD_HYD_YELLOWELECPUMP` | Button; lights `L_OVHD_HYD_YELLOWELECPUMPFAULT` (FAULT), `L_OVHD_HYD_YELLOWELECPUMPON` (ON) |
+| `I_OVHD_HYD_ENG1GREENPUMP` | Switch; lights `L_OVHD_HYD_ENG1HYDPUMPFAULT` (FAULT), `L_OVHD_HYD_ENG1HYDPUMPOFF` (OFF) |
+| `I_OVHD_HYD_ENG2YELLOWPUMP` | Switch; lights `L_OVHD_HYD_YELLOWHYDPUMPFAULT` (FAULT), `L_OVHD_HYD_YELLOWHYDPUMPOFF` (OFF) |
+| `I_OVHD_HYD_PTU` | Switch; lights `L_OVHD_HYD_PTUFAULT` (FAULT), `L_OVHD_HYD_PTUFAULTOFF` (FAULTOFF) |
+| `I_OVHD_HYD_RATMANON` | Switch; light `L_OVHD_HYD_RATMANON` (ON) |
+| `I_OVHD_FUEL_LTK1` | Switch; lights `L_OVHD_FUEL_LTK1FAULT` (FAULT), `L_OVHD_FUEL_LTK1OFF` (OFF) |
+| `I_OVHD_FUEL_LTK2` | Switch; lights `L_OVHD_FUEL_LTK2FAULT` (FAULT), `L_OVHD_FUEL_LTK2OFF` (OFF) |
+| `I_OVHD_FUEL_FUELMODESELECTOR` | Switch; lights `L_OVHD_FUEL_CTRMODESELFAULT` (FAULT), `L_OVHD_FUEL_CTRMODESELMAN` (MAN) |
+| `I_OVHD_FUEL_CTK1` | Switch; lights `L_OVHD_FUEL_CTK1FAULT` (FAULT), `L_OVHD_FUEL_CTK1OFF` (OFF) |
+| `I_OVHD_FUEL_CTK2` | Switch; lights `L_OVHD_FUEL_CTK2FAULT` (FAULT), `L_OVHD_FUEL_CTK2OFF` (OFF) |
+| `I_OVHD_FUEL_RTK1` | Switch; lights `L_OVHD_FUEL_RTK1FAULT` (FAULT), `L_OVHD_FUEL_RTK1OFF` (OFF) |
+| `I_OVHD_FUEL_RTK2` | Switch; lights `L_OVHD_FUEL_RTK2FAULT` (FAULT), `L_OVHD_FUEL_RTK2OFF` (OFF) |
+| `I_OVHD_FUEL_XFEED` | Switch; lights `L_OVHD_FUEL_XFEEDOPEN` (OPEN), `L_OVHD_FUEL_XFEEDON` (ON) |
+
+## AIRCOND
+
+![AIRCOND](/img/skalarki/overhead-aircond.png)
+
+| Name | What it is |
+| --- | --- |
+| `A_OVHD_AIRCOND_AFTTEMPERATURE` | Knob or lever (axis) |
+| `A_OVHD_AIRCOND_FWDTEMPERATURE` | Knob or lever (axis) |
+| `A_OVHD_AIRCOND_COCKPITTEMPERATURE` | Knob or lever (axis) |
+| `I_OVHD_AIRCOND_PACKFLOW` | Selector: **LO**, **NORM**, **HI** |
+| `I_OVHD_AIRCOND_XBLEED` | Selector: **SHUT**, **AUTO**, **OPEN** |
+| `I_OVHD_AIRCOND_APUBLEED` | Switch; lights `L_OVHD_AIRCOND_APUBLEEDFAULT` (FAULT), `L_OVHD_AIRCOND_APUBLEED` (ON) |
+| `I_OVHD_AIRCOND_ENG1BLEED` | Switch; lights `L_OVHD_AIRCOND_ENG1BLEEDFAULT` (FAULT), `L_OVHD_AIRCOND_ENG1BLEED1OFF` (OFF) |
+| `I_OVHD_AIRCOND_ENG2BLEED` | Switch; lights `L_OVHD_AIRCOND_ENG2BLEEDFAULT` (FAULT), `L_OVHD_AIRCOND_ENG2BLEEDOFF` (OFF) |
+| `I_OVHD_AIRCOND_HOTAIR` | Switch; lights `L_OVHD_AIRCOND_HOTAIRFAULT` (FAULT), `L_OVHD_AIRCOND_HOTAIROFF` (OFF) |
+| `I_OVHD_AIRCOND_PACK1` | Switch; lights `L_OVHD_AIRCOND_PACK1FAULT` (FAULT), `L_OVHD_AIRCOND_PACK1OFF` (OFF) |
+| `I_OVHD_AIRCOND_PACK2` | Switch; lights `L_OVHD_AIRCOND_PACK2FAULT` (FAULT), `L_OVHD_AIRCOND_PACK2OFF` (OFF) |
+| `I_OVHD_AIRCOND_RAMAIR` | Switch; light `L_OVHD_AIRCOND_RAMAIR` (ON) |
+
+## LIGHTS
+
+![LIGHTS](/img/skalarki/overhead-lights.png)
+
+| Name | What it is |
+| --- | --- |
+| `I_OVHD_ANTIICE_ENG1ANTIICE` | Switch; lights `L_OVHD_ANTIICE_ENG1ANTIICEFAULT` (FAULT), `L_OVHD_ANTIICE_ENG1ANTIICEON` (ON) |
+| `I_OVHD_ANTIICE_ENG2ANTIICE` | Switch; lights `L_OVHD_ANTIICE_ENG2ANTIICEFAULT` (FAULT), `L_OVHD_ANTIICE_ENG2ANTIICEON` (ON) |
+| `I_OVHD_ANTIICE_WINDOWSPROBEHEAT` | Switch; light `L_OVHD_ANTIICE_WINDOWSPROBEHEATON` (ON) |
+| `I_OVHD_ANTIICE_WINGANTIICE` | Switch; lights `L_OVHD_ANTIICE_WINGANTIICEFAULT` (FAULT), `L_OVHD_ANTIICE_WINGANTIICEON` (ON) |
+| `L_OVHD_APU_STARTAVAIL` | Light AVAIL (not shown on the device page) |
+| `L_OVHD_APU_START` | Light ON (not shown on the device page) |
+| `I_OVHD_APU_MASTERSW` | Switch; lights `L_OVHD_APU_MASTERSWFAULT` (FAULT), `L_OVHD_APU_MASTERSW` (ON) |
+| `I_OVHD_APU_STARTSW` | Switch; lights `L_OVHD_APU_MASTERSWFAULT` (FAULT), `L_OVHD_APU_MASTERSW` (ON) |
+| `A_OVHD_CABINPRESS_LANDINGELEVANALOG` | Knob or lever (axis); events **AUTO_ON**, **AUTO_OFF** |
+| `I_OVHD_CABINPRESS_DITCHING` | Switch; light `L_OVHD_CABINPRESS_DITCHING` |
+| `I_OVHD_CABINPRESS_MANVSCTL` | 3-position switch: **NONE**, **DOWN**, **UP** |
+| `I_OVHD_CABINPRESS_MODESEL` | Switch; lights `L_OVHD_CABINPRESS_MODEFAULT` (FAULT), `L_OVHD_CABINPRESS_MODEMAN` (MAN) |
+| `I_OVHD_CABINPRESS_LDGELEVAUTO` | Switch (not shown on the device page) |
+| `UI_OVHD_SIGNS_EMEREXITLTOFF` | Indicator (lights only); light `L_OVHD_SIGNS_EMEREXITLTOFF` |
+| `I_OVHD_SIGNS_EMEREXITLT` | 3-position switch: **OFF**, **ARM**, **ON** |
+| `I_OVHD_SIGNS_SMOKINGSIGN` | 3-position switch: **OFF**, **AUTO**, **ON** |
+| `I_OVHD_SIGNS_SEATBELTSSIGN` | 3-position switch: **OFF**, **AUTO**, **ON** |
+| `I_OVHD_INTLT_STBYCOMPASS` | Switch |
+| `I_OVHD_INTLT_ANNLT` | 3-position switch: **DIM**, **BRIGHT**, **TEST** |
+| `I_OVHD_INTLT_DOME` | 3-position switch: **OFF**, **BRIGHT**, **DIM** |
+| `I_OVHD_EXTLT_BEACONLIGHTS` | Switch |
+| `I_OVHD_EXTLT_LEFTLANDINGLIGHT` | 3-position switch: **ON**, **OFF**, **RETRACTED** |
+| `I_OVHD_EXTLT_RIGHTLANDINGLIGHT` | 3-position switch: **ON**, **OFF**, **RETRACTED** |
+| `I_OVHD_EXTLT_NAVLOGOLIGHTS` | 3-position switch: **OFF**, **SET1**, **SET2** |
+| `I_OVHD_EXTLT_NOSELIGHT` | 3-position switch: **OFF**, **TAXI**, **T O** |
+| `I_OVHD_EXTLT_RWYLIGHTS` | Switch |
+| `I_OVHD_EXTLT_STROBESLIGHTS` | 3-position switch: **ON**, **AUTO**, **OFF** |
+| `I_OVHD_EXTLT_WINGLIGHTS` | Switch |
+
+## ADIRS
+
+![ADIRS](/img/skalarki/overhead-adirs.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_OVHD_ADIRS_ADIRU1OFF` | Light |
+| `L_OVHD_ADIRS_ADIRU2OFF` | Light |
+| `L_OVHD_ADIRS_ADIRU3OFF` | Light |
+| `L_OVHD_ADIRS_NEOPA` | Light (not shown on the device page) |
+| `L_OVHD_ADIRS_NEOCKPTDOORVIDEO` | Light (not shown on the device page) |
+
+## ADIRSXTRA
+
+![ADIRSXTRA](/img/skalarki/overhead-adirsxtra.png)
+
+| Name | What it is |
+| --- | --- |
+| `I_OVHD_ADIRS_NEOPA` | Switch (not shown on the device page) |
+| `I_OVHD_ADIRS_NEOCKPTDOORVIDEO` | Switch (not shown on the device page) |
+| `D_OVHD_ADIRS_ADIRS` | Display |
+| `R_DATA` | Selector: **TEST**, **TK/KS**, **PPOS**, **WIND**, **HDG**, **STS** |
+| `R_SYS` | Selector: **OFF**, **SYS1**, **SYS3**, **SYS2** |
+| `I_OVHD_ADIRS_KEYPAD0` | Button |
+| `I_OVHD_ADIRS_KEYPAD1` | Button |
+| `I_OVHD_ADIRS_KEYPAD2` | Button |
+| `I_OVHD_ADIRS_KEYPAD3` | Button |
+| `I_OVHD_ADIRS_KEYPAD4` | Button |
+| `I_OVHD_ADIRS_KEYPAD5` | Button |
+| `I_OVHD_ADIRS_KEYPAD6` | Button |
+| `I_OVHD_ADIRS_KEYPAD7` | Button |
+| `I_OVHD_ADIRS_KEYPAD8` | Button |
+| `I_OVHD_ADIRS_KEYPAD9` | Button |
+| `I_OVHD_ADIRS_KEYPADCLR` | Button |
+| `I_OVHD_ADIRS_KEYPADENTER` | Button |
+
+## CALLS
+
+![CALLS](/img/skalarki/overhead-calls.png)
+
+| Name | What it is |
+| --- | --- |
+| `I_OVHD_CALLS_A32X_DESKTOP_OVHD_CALL_ALL` | Switch |
+
+## AFT
+
+![AFT](/img/skalarki/overhead-aft.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_OVHD_AFT_ENG1FADEC` | Light |
+| `L_OVHD_AFT_ENG2FADEC` | Light |
+| `L_OVHD_AFT_HYDLEAKBOFF` | Light |
+| `L_OVHD_AFT_HYDLEAKGOFF` | Light |
+| `L_OVHD_AFT_HYDLEAKYOFF` | Light |
+| `L_OVHD_AFT_TOILET` | Light |
+| `I_OVHD_AFT_AVIONICSCOMPLT` | Switch; light `L_OVHD_AFT_AVIONICSCOMPLT` |
+| `I_OVHD_AFT_OXYGENTMRRESET` | Switch; lights `L_OVHD_AFT_OXYGENTMRRESET`, `L_OVHD_AFT_OXYGENTMRRESETFAULT` (FAULT) |
+| `I_OVHD_AFT_SVCEINTOVRD` | Switch; light `L_OVHD_AFT_SVCEINTOVRD` |
+| `I_OVHD_AFT_RESET` | Switch |
+| `I_OVHD_AFT_TEST` | Switch; lights `L_OVHD_AFT_TESTOK` (OK), `L_OVHD_AFT_TESTON` (ON) |
+| `I_OVHD_AFT_AUDIOSWITCHINGFO` | Switch |
+| `I_OVHD_AFT_AUDIOSWITCHINGNORM` | Switch |
+| `I_OVHD_AFT_AUDIOSWITCHINGCAPT` | Switch |
+| `I_OVHD_AFT_FADEC1` | Switch |
+| `I_OVHD_AFT_FADEC2` | Switch |
+| `I_OVHD_AFT_BLUEPUMPOVRD` | Switch; light `L_OVHD_AFT_BLUEPUMPOVRDOFF` (OFF) |
+| `I_OVHD_AFT_LEAKB` | Switch |
+| `I_OVHD_AFT_LEAKG` | Switch |
+| `I_OVHD_AFT_LEAKY` | Switch |
+
+## PUSHBACK
+
+![PUSHBACK](/img/skalarki/overhead-pushback.png)
+
+| Name | What it is |
+| --- | --- |
+| `I_OVHD_PUSHBACK_FACELEFT` | Switch; lights `L_OVHD_PUSHBACK_FACELEFTON` (ON), `L_OVHD_PUSHBACK_FACELEFTFAULT` (FAULT) |
+| `I_OVHD_PUSHBACK_STRAIGHTBACK` | Switch; lights `L_OVHD_PUSHBACK_STRAIGHTBACKON` (ON), `L_OVHD_PUSHBACK_STRAIGHTBACKFAULT` (FAULT) |
+| `I_OVHD_PUSHBACK_FACERIGHT` | Switch; lights `L_OVHD_PUSHBACK_FACERIGHTFAULT` (FAULT), `L_OVHD_PUSHBACK_FACERIGHTON` (ON) |
+| `I_OVHD_PUSHBACK_PUSHBACKSTOP` | Switch; lights `L_OVHD_PUSHBACK_PUSHBACKSTOPON` (ON), `L_OVHD_PUSHBACK_PUSHBACKSTOPFAULT` (FAULT) |
+
+## REFUEL
+
+![REFUEL](/img/skalarki/overhead-refuel.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_OVHD_REFUEL_PWRFAULT` | Light |
+| `L_OVHD_REFUEL_PWRON` | Light |
+| `L_OVHD_REFUEL_CKPT` | Light |
+| `L_OVHD_REFUEL_END` | Light |
+| `I_OVHD_REFUEL_POWER` | Switch |
+| `I_OVHD_REFUEL_REFUELING` | Switch; lights `L_OVHD_REFUEL_REFUELINGON` (ON), `L_OVHD_REFUEL_REFUELINGFAULT` (FAULT) |
+| `I_OVHD_REFUEL_DECREASE` | Switch |
+| `I_OVHD_REFUEL_INCREASE` | Switch |
+
+## UNKNOWN
+
+![UNKNOWN](/img/skalarki/overhead-unknown.png)
+
+| Name | What it is |
+| --- | --- |
+| `L_OVHD_EMERELEC_MANFAULT` | Light |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_OVERHEAD_BACKLIGHT` | 0 / 1 | Backlight of the overhead: 0 = off, any other value = on |
+| `LOCAL:SKALARKI_OVERHEAD_KORRY_BRIGHTNESS` | 0–255 | Brightness of the lights in the switches (default 128) |

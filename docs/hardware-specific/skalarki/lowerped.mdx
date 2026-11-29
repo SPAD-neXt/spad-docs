@@ -1,0 +1,33 @@
+---
+description: Skalarki A320 lower pedestal in SPAD.neXt
+title: "Lower Pedestal"
+sidebar_position: 6
+---
+
+# Lower Pedestal
+
+:::danger
+Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki A320 lower pedestal: parking brake, cockpit door, rudder trim, flaps, speed brake and
+gravity gear. The device page is **SKALARKI LOWERPED**. For the setup see [Skalarki](./README.mdx).
+
+## Elements
+
+![LOWERPED](/img/skalarki/lowerped.png)
+
+| Name | What it is |
+| --- | --- |
+| `UI_LOWERPED_COCKPITDOOR` | Indicator (lights only); lights `L_PEDESTAL_LOWER_COCKPITDOOROPEN` (OPEN), `L_PEDESTAL_LOWER_COCKPITDOORFAULT` (FAULT) |
+| `I_PEDESTAL_LOWER_COCKPITDOOR` | 3-position switch: **LOCK**, **UNLOCK**, **NORM** |
+| `I_PEDESTAL_LOWER_DOORVIDEO` | Button |
+| `I_PEDESTAL_LOWER_PARKBRAKE` | Switch; events **PARKBRKON**, **PARKBRKOFF** |
+| `D_PEDESTAL_LOWER_RUDDERTRIM` | Display |
+| `I_PEDESTAL_LOWER_RUDDERTRIM` | Selector: **RUDTRIM_LEFT**, **RUDTRIM_NEUTRAL**, **RUDTRIM_RIGHT** |
+| `I_PEDESTAL_LOWER_RUDDERTRIMLEFT` | Button (not shown on the device page) |
+| `I_PEDESTAL_LOWER_RUDDERTRIMRIGHT` | Button (not shown on the device page) |
+| `I_PEDESTAL_LOWER_RUDDERTRIMRESET` | Button |
+| `A_PEDESTAL_LOWER_FLAPS` | Knob or lever (axis) |
+| `A_PEDESTAL_LOWER_GRAVITYGEAR` | Knob or lever (axis) |
+| `A_PEDESTAL_LOWER_SPEEDBRAKE` | Knob or lever (axis); events **ARMGROUNDSPOILERS**, **DISARMGROUNDSPOILERS** |

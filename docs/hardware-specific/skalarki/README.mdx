@@ -1,0 +1,96 @@
+---
+description: Skalarki devices in SPAD.neXt – supported devices, setup, device page, names and Skalarki Global
+title: "Skalarki"
+---
+
+# Skalarki
+
+:::danger
+All Skalarki devices are complete edition features.
+:::
+
+SPAD.neXt supports the Skalarki Ltd. A320 devices. Skalarki's **ProfilerIO** must be running; SPAD.neXt talks to the
+devices through it.
+
+Current supported ProfilerIO version: 5.1.911.1000
+
+| Device | Device page in SPAD.neXt | Page |
+| --- | --- | --- |
+| Overhead | SKALARKI OVERHEAD | [Overhead](./overhead.mdx) |
+| Glareshield: FCU, EFIS left and right, warning panels | SKALARKI GLARE | [Glareshield](./glare.mdx) |
+| Main instrument panel: gear, brakes, clock | SKALARKI MIP | [MIP](./mip.mdx) |
+| ECAM control panel, switching panel, weather radar | SKALARKI ECAM | [ECAM](./ecam.mdx) |
+| Throttle quadrant | SKALARKI TQ | [Throttle Quadrant](./tq.mdx) |
+| Lower pedestal | SKALARKI LOWERPED | [Lower Pedestal](./lowerped.mdx) |
+| RMP 1 to 3 | SKALARKI RMP1 … RMP3 | [RMP](./rmp.mdx) |
+| ACP 1 to 3 | SKALARKI ACP1 … ACP3 | [ACP](./acp.mdx) |
+| ATC / TCAS panel | SKALARKI ATC | [ATC](./atc.mdx) |
+| MCDU 1 and 2 | SKALARKI MCDU1, MCDU2 | [MCDU](./mcdu.mdx) |
+| DCDU captain and first officer | SKALARKI DCDUCS, DCDUFO | [DCDU](./dcdu.mdx) |
+
+Throughout this guide several online snippets are referenced. They work with the FlyByWire (FBW) A320 and are actively
+maintained.
+
+## Turning on the support
+
+1. Start Skalarki's ProfilerIO.
+2. Open the SPAD.neXt settings, page **Skalarki devices**.
+3. Turn on **Enable** (off by default).
+4. If ProfilerIO runs on another computer, enter its address in **RemoteIP** (default `127.0.0.1`) and its port in
+   **RemotePort** (default `53000`).
+5. Turn on every device you have in the group **Devices** (all are off by default): Glare, Overhead, MCDU1, MCDU2, TQ,
+   MIP, ECAM, LOWERPED, ATC, RMP1 to RMP3, ACP1 to ACP3, DCDUCS, DCDUFO.
+6. Restart SPAD.neXt.
+
+Leave the setting **Telemetry** off (default).
+
+## The device page
+
+Each Skalarki device has its own device page in the panel list, named **SKALARKI** and the device, for example
+**SKALARKI OVERHEAD**. The device pages are there even without the hardware, so you can look at them and program them
+before the devices are connected. As long as SPAD.neXt has no connection to ProfilerIO, the page shows
+**not connected** in red.
+
+* Devices with several parts have **tabs** at the top (ECAM, Glareshield, MIP). The overhead has so many parts that it
+  shows one at a time; choose the part with the button **Panels** (see [Overhead](./overhead.mdx)).
+* **Virtual Power** switches the devices on and off together with the SPAD.neXt virtual power.
+* **Show Log** shows the log of the device.
+
+## Names in the programming
+
+Elements keep the names Skalarki gives them. The first letter tells the kind of element: `I_` buttons and switches,
+`E_` knobs, `A_` analog knobs and levers (axes), `R_` selectors, `D_` displays, `L_` lights, `UI_` indicators that
+only group lights. For the name, the naming provided by Skalarki is used, even if it might be a bit misleading
+sometimes.
+
+Each element also has a variable: `LOCAL:SKALARKI_`, the device and the element, for example
+`LOCAL:SKALARKI_ATC_I_ATC_TCAS_MODE` for the TCAS mode selector of the ATC panel.
+
+All devices provide variables for some settings:
+
+| Variable | Purpose | Description |
+| --- | --- | --- |
+| `…_DEVICE_POWER` | Holds the virtual power state | Defaults to 1 (on) if virtual power handling is disabled |
+| `…_BACKLIGHT` | Controls the device backlight | If supported by the device; listed on the page of the device |
+
+## Skalarki Global
+
+![](/img/assets/grafik-2-1.png)
+
+Since there are many different devices, setting up the basic power configuration for all of them is a lot of work. It
+is a repetitive task, and changes can require significant effort.
+
+To help with this task SPAD.neXt has an additional virtual device called **Skalarki Global** (device page
+**SKALARKI GLOBAL**). It is always there when the Skalarki support is on and shows three lights: **AC Power**,
+**DC Power** and **Any Power**.
+
+![Skalarki Global](/img/skalarki/global.png)
+
+It provides 3 variables that you can use to control general behavior of the panels at a central place. As a reference
+refer to snippet #7635 which contains the programming for the FBW A320.
+
+| Variable | Description | Purpose |
+| --- | --- | --- |
+| `LOCAL:SKALARKI_GLOBAL_AIRCRAFT_DC_POWER` | Holds if the aircraft currently has any DC bus powered | Use as condition for functions that only work if there is DC power |
+| `LOCAL:SKALARKI_GLOBAL_AIRCRAFT_AC_POWER` | Holds if the aircraft currently has any AC bus powered | Use as condition for functions that only work if there is AC power |
+| `LOCAL:SKALARKI_GLOBAL_AIRCRAFT_POWER` | Holds if any of the AC/DC buses is currently powered | Use as condition for functions that work if there is any kind of power |
