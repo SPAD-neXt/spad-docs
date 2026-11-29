@@ -1,0 +1,78 @@
+---
+description: WinCTRL (WinWing) devices in SPAD.neXt – supported devices, setup and common settings
+title: "WinCTRL / WinWing"
+---
+
+# WinCTRL / WinWing
+
+WinWing has been renamed to WinCTRL. SPAD.neXt supports these devices:
+
+| Device | Page |
+| --- | --- |
+| Airbus FCU, alone or with EFIS left and/or right | [A320 FCU & EFIS](./fcu-efis.mdx) |
+| Boeing PAP3 MCP, PAP3 MCP with magnet | [PAP3 MCP](./pap3.mdx) |
+| Boeing PDC-3N and PDC-3M, left and right | [PDC-3N / PDC-3M](./pdc.mdx) |
+| Airbus MCDU, Boeing PFP3N, PFP4, PFP7 (\*) | [MCDU & PFP](./cdu.mdx) |
+| Airbus ECAM control panel | [ECAM](./ecam.mdx) |
+| Airbus AGP (gear and brake panel with clock) | [AGP](./agp.mdx) |
+| URSA MINOR PAC-32 throttle, with or without the add-on | [PAC-32](./pac32.mdx) |
+| TCAS / ATC panel | [TCAS](./tcas.mdx) |
+| RMP (radio management panel) | [RMP](./rmp.mdx) |
+| URSA MINOR joysticks, URSA MINOR fighter flight sticks, NWS tillers | [URSA MINOR & NWS](./ursa-minor.mdx) |
+
+:::danger
+Devices marked with (\*) are complete edition features.
+:::
+
+Videos for several of these devices are on [WinCTRL videos](../../guides-and-videos/videos-device-specific/winctrl.mdx).
+
+## Turning on the support
+
+1. Close **SimAppPro**. It must not run while the WinCTRL support in SPAD.neXt is on, because both programs would
+   talk to the same devices.
+2. Open the SPAD.neXt settings, page **WinCTRL/WinWing**, and turn on **WinCTRL support**.
+3. Each device type has its own switch: **MCDU / PFP3 / PFP7 / PFP4 support**, **FCU support**,
+   **PAP3 support (with/without mag)**, **AGP support**, **Ursa PAC-32 support (with/without addon)**,
+   **ECAM support**, **PDC 3N/3M support**, and one each for the TCAS and the RMP. All are on by default. Turn a type
+   off if SPAD.neXt should leave those devices alone.
+4. Restart SPAD.neXt.
+
+The URSA MINOR joysticks and the NWS tillers are normal game controllers and do not need these switches; see
+[URSA MINOR & NWS](./ursa-minor.mdx).
+
+:::info
+Configure every MCDU and PFP in SimAppPro as **CAPTAIN**. You select the side the CDU shows in SPAD.neXt, see
+[MCDU & PFP](./cdu.mdx).
+:::
+
+## Connection
+
+Every device is connected with its own USB cable. The EFIS panels are part of the FCU unit: SPAD.neXt shows the EFIS
+panels that came with your FCU on the FCU device page.
+
+The FCU needs firmware 1.16 or newer. SPAD.neXt shows a message if the firmware is older. A very old firmware is not
+supported at all: SPAD.neXt then shows a message and leaves the FCU alone. Update the firmware with SimAppPro, close
+SimAppPro and restart SPAD.neXt.
+
+## Power and brightness
+
+The panels follow the SPAD.neXt **virtual power**: with power on they use the power-on brightness, with power off
+backlight, displays and lights are dark.
+
+In the settings, every device type has its own group (for example **Airbus FCU**, **Boeing MCP**, **ECAM**) with the
+brightness for **power on** (0 = dark, 255 = full, default 128). The CDUs have their own group per device, see
+[MCDU & PFP](./cdu.mdx).
+
+The power-on brightness can also be changed by your programming at any time with the brightness variables of the
+device, for example to follow the panel light knob of the aircraft. The variables are listed on the page of each
+device.
+
+## Names in the programming
+
+Buttons, switches, knobs, displays and lights keep the same names in every profile, for example `I_GLARE_FCU_AP1` for
+the AP1 button of the FCU. The first letter tells the kind of element: `I_` buttons and switches, `E_` knobs, `R_`
+selectors, `D_` displays, `L_` lights.
+
+Device variables start with `LOCAL:WW_` and the device, for example `LOCAL:WW_FCU_BACKLIGHT`. Devices that exist in
+a left and a right version have `_L_` or `_R_` in their variable names, for example `LOCAL:WW_PDC_3N_L_BACKLIGHT`.
+The CDUs use device variables that start with `DEVICE:CMCDU_`.

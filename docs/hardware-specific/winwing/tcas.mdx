@@ -1,0 +1,41 @@
+---
+description: WinCTRL (WinWing) TCAS / ATC panel in SPAD.neXt
+title: "TCAS"
+sidebar_position: 8
+---
+
+# TCAS
+
+SPAD.neXt supports the WinCTRL TCAS / ATC panel. The device page is **WinWing TCAS**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+## Inputs
+
+| Name | What it is |
+| --- | --- |
+| `I_ATC_KEY0` … `I_ATC_KEY7` | Number keys 0 to 7 |
+| `I_ATC_KEYCLR` | CLR key |
+| `I_ATC_IDENT` | IDENT button |
+| `I_ATC_MODE` | ATC mode selector: **STBY**, **AUTO**, **ON** |
+| `I_ATC_SYSTEM` | ATC system switch: **ATC1**, **ATC2** |
+| `I_ATC_ALTRPTG` | Altitude reporting switch: **ALTRPTGOFF**, **ALTRPTGON** |
+| `I_ATC_TCAS_SELECT` | TCAS traffic selector: **THRT**, **ALL**, **ABV**, **BLW** |
+| `I_ATC_TCAS_MODE` | TCAS mode selector: **STBY**, **TA**, **TA/RA** |
+
+## Display and light
+
+| Name | What it is |
+| --- | --- |
+| `D_ATC_SQUAWK` | Squawk code display (4 characters) |
+| `L_ATC_ATCFAIL` | ATC FAIL light |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_TCAS_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:WW_TCAS_DISPLAY_BRIGHTNESS` | 0–255 | Brightness of the display |
+| `LOCAL:WW_TCAS_LED_BRIGHTNESS` | 0–255 | Brightness of the light |
+
+The power-on defaults are set in the SPAD.neXt settings in the group **TCAS**.

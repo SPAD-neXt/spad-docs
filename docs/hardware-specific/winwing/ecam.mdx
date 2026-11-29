@@ -1,0 +1,50 @@
+---
+description: WinCTRL (WinWing) Airbus ECAM control panel in SPAD.neXt
+title: "ECAM"
+sidebar_position: 5
+---
+
+# ECAM
+
+SPAD.neXt supports the WinCTRL Airbus ECAM control panel. The device page is **WinWing ECAM**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+## Buttons and lights
+
+Each button is named `BUTTON_` and a number. The device page shows the label of each button. Most buttons have a light
+with the same name and `_LED`, for example `BUTTON_5_LED` for the light in the ENG button `BUTTON_5`.
+
+| Button | Label on the device page | Light |
+| --- | --- | --- |
+| `BUTTON_1` | 1 | |
+| `BUTTON_2` | T.O. | |
+| `BUTTON_3` | 3 | |
+| `BUTTON_4` | EMER | `BUTTON_4_LED` |
+| `BUTTON_5` | ENG | `BUTTON_5_LED` |
+| `BUTTON_6` | BLEED | `BUTTON_6_LED` |
+| `BUTTON_7` | PRESS | `BUTTON_7_LED` |
+| `BUTTON_8` | ELEC | `BUTTON_8_LED` |
+| `BUTTON_9` | HYD | `BUTTON_9_LED` |
+| `BUTTON_10` | FUEL | `BUTTON_10_LED` |
+| `BUTTON_11` | APU | `BUTTON_11_LED` |
+| `BUTTON_12` | COND | `BUTTON_12_LED` |
+| `BUTTON_13` | DOOR | `BUTTON_13_LED` |
+| `BUTTON_14` | WHEEL | `BUTTON_14_LED` |
+| `BUTTON_15` | FCTL | `BUTTON_15_LED` |
+| `BUTTON_16` | ALL | |
+| `BUTTON_17` | CLR | `BUTTON_17_LED` |
+| `BUTTON_18` | 18 | |
+| `BUTTON_19` | STS | `BUTTON_19_LED` |
+| `BUTTON_20` | RCL | |
+| `BUTTON_21` | 21 | |
+| `BUTTON_22` | CLR | `BUTTON_22_LED` |
+
+## Brightness
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_ECAM_BACKLIGHT` | 0–255 | Panel backlight |
+| `LOCAL:WW_ECAM_LED_BRIGHTNESS` | 0–255 | Brightness of the button lights |
+
+The power-on defaults are set in the SPAD.neXt settings in the group **ECAM**.

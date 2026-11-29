@@ -1,0 +1,52 @@
+---
+description: WinCTRL (WinWing) Boeing PDC-3N and PDC-3M EFIS panels in SPAD.neXt
+title: "PDC-3N / PDC-3M"
+sidebar_position: 3
+---
+
+# PDC-3N / PDC-3M
+
+SPAD.neXt supports the WinCTRL Boeing EFIS panels PDC-3N and PDC-3M, each in the left and the right version. The device
+page is **WinWing PDC**.
+
+For the setup and the common settings see [WinCTRL / WinWing](./README.mdx).
+
+## Inputs
+
+| Name | What it is |
+| --- | --- |
+| `R_MINS` | MINS selector: **BARO**, **RADIO** |
+| `E_MINS` | MINS knob, see below |
+| `I_RST` | RST button in the MINS knob |
+| `R_BARO` | Barometer unit selector: **HPA**, **INHG** |
+| `E_BARO` | BARO knob, see below |
+| `I_STD` | STD button in the BARO knob |
+| `R_NDMODE` | ND mode selector: **APP**, **VOR**, **MAP**, **PLN** |
+| `R_NDRANGE` | ND range selector: **5**, **10**, **20**, **40**, **80**, **160**, **320**, **640**. On the PDC-3M it is a knob (turned left and right) |
+| `I_CTR`, `I_TFC` | CTR and TFC buttons |
+| `I_VORADF1`, `I_VORADF2` | VOR/ADF switches 1 and 2: **ADF**, **OFF**, **VOR** |
+| `I_WXR`, `I_STA`, `I_WPT`, `I_ARPT`, `I_DATA`, `I_POS`, `I_TERR` | Map buttons |
+| `I_FPV`, `I_MTRS` | FPV and MTRS buttons |
+| `I_VSD` | VSD button (PDC-3M only) |
+
+### MINS and BARO knobs
+
+The MINS and BARO knobs know a slow and a fast turn in each direction. In SPAD.neXt they work like a selector with the
+positions **CW_PRESS** (turned right), **CW_FAST_PRESS** (turned right fast), **CCW_PRESS** (turned left),
+**CCW_FAST_PRESS** (turned left fast), **CW_RELEASE** and **NEUTRAL**. Program the actions for each direction and
+speed on these positions.
+
+## Lights
+
+The PDC has no lights except the backlight.
+
+## Brightness
+
+The variable name depends on the model and the side:
+
+| Variable | Range | Purpose |
+| --- | --- | --- |
+| `LOCAL:WW_PDC_3N_L_BACKLIGHT`, `LOCAL:WW_PDC_3N_R_BACKLIGHT` | 0–255 | Backlight of the PDC-3N left / right |
+| `LOCAL:WW_PDC_3M_L_BACKLIGHT`, `LOCAL:WW_PDC_3M_R_BACKLIGHT` | 0–255 | Backlight of the PDC-3M left / right |
+
+The power-on default is set in the SPAD.neXt settings in the group **Boeing PDC**.
