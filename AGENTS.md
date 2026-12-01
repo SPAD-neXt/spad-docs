@@ -6,7 +6,8 @@
 - Open a pull request only when the operator asks for it, in the task or later. When the pages are finished, push
   the branch, say so and wait.
 - A workflow can merge a pull request that changes only pages into `preview` as soon as the build check is green,
-  without a person looking at it. So a review of the text has to happen before the pull request.
+  without a person looking at it. So a review of the text has to happen before the pull request, and before every
+  later push of text to it.
 - Every pull request goes against `preview`. Open one against `main` (the production site), the promotion of
   `preview` to `main` included, only when the operator explicitly asks for it.
 
