@@ -1,0 +1,22 @@
+---
+description: MobiFlight encoders in SPAD.neXt
+title: "Encoders"
+sidebar_position: 2
+---
+
+# Encoders
+
+Rotary encoders from the board appear as SPAD.neXt encoders on the device page. A separate push switch on the encoder
+(if configured on the board) is a normal button next to it (for example `Encoder_1_Push`).
+
+For the overview see [MobiFlight](./README.mdx).
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| Encoder left / right (and fast) | Encoder events on that control (**Add Event**) |
+| Encoder button | Separate button control on the same device page |
+
+Direction events use the SPAD.neXt tuner-style names that the device raises (clockwise / counter-clockwise, including
+fast variants). Add the event on the encoder, then attach your sim actions as usual.
+
+Older single-detent encoder configs from the firmware are converted to a normal encoder when the board connects.

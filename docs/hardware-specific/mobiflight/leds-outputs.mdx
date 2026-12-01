@@ -1,0 +1,33 @@
+---
+description: MobiFlight single-pin LEDs and shift-register outputs in SPAD.neXt
+title: "LEDs & outputs"
+sidebar_position: 4
+---
+
+# LEDs & outputs
+
+On / off outputs from the board appear as **LEDs** on the device page. You drive them with LED events (on / off /
+flash modes), like other SPAD.neXt lights.
+
+For the overview see [MobiFlight](./README.mdx).
+
+## Single pin (Output)
+
+One LED control per output pin. Brightness can be changed with a device variable.
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| LED / output on-off | LED events on that control |
+| Brightness | Variable `…_<Tag>_BRIGHTNESS` (0–255, default 255) |
+
+Example (board name `PROTOV2`, output named `LED 1`):
+
+`LOCAL:MobiFlight_PROTOV2_LED_1_BRIGHTNESS`
+
+## Shift register
+
+Each bit is a separate LED: `Name:0` … `Name:7` (and further modules continue the index). Labels on the device page
+often show `moduleIndex:bit`. Program each bit with LED events.
+
+There is no per-bit brightness variable for shift-register outputs; the firmware path uses the module brightness when
+the bit is on.

@@ -1,0 +1,33 @@
+---
+description: MobiFlight buttons, input shift registers and multiplexers in SPAD.neXt
+title: "Buttons & digital inputs"
+sidebar_position: 1
+---
+
+# Buttons & digital inputs
+
+Digital inputs from the board appear as pushbuttons on the device page. You program them with the usual SPAD.neXt
+button events (**PRESS**, **RELEASE**, short/long press depending on your event setup).
+
+For the overview see [MobiFlight](./README.mdx).
+
+## Button
+
+A single pin button from the board config. On the device page it is a pushbutton with the board name as label
+(spaces → `_`).
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| Button input → action | Select the button → **Add Event** |
+
+## Input shift register
+
+Each bit of the shift register is a separate pushbutton: `Name:0`, `Name:1`, … (eight per module). Events are the
+same as for a normal button (**PRESS** / **RELEASE**).
+
+## Input multiplexer
+
+Same idea as the input shift register: one pushbutton per channel, tags like `Name:0` … Labels on the device page
+often show `moduleIndex:channel` (for example `0:3`).
+
+The multiplexer **driver** pins are not a control you program; they only belong to the board wiring.
