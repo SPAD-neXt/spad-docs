@@ -1,0 +1,42 @@
+---
+description: MobiFlight servos in SPAD.neXt – display programming and LOCAL variables
+title: "Servos"
+sidebar_position: 7
+---
+
+# Servos
+
+A servo has no press / release events. In SPAD.neXt it appears as a small **display** that shows the current position
+value. You drive it like other displays (for example VirtualFly Compass heading): **Add Event** → display mode /
+**Change Display Row**, and put the numeric position into the display value.
+
+You can also write the position (and mapping limits) with **LOCAL** variables.
+
+For the overview see [MobiFlight](./README.mdx).
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| Servo output value | Display value events on the servo, or `…_POSITION` |
+| Min / max / max rotation | Variables `…_MIN`, `…_MAX`, `…_MAXROTATION` |
+
+## On the device page
+
+Select the servo control (amber value field). The programming pane shows the servo name (for example **Servo_1**).
+Under **Add Event** you get the display-related entries (not button press/release).
+
+## Variables
+
+Prefix: `LOCAL:MobiFlight_<BoardName>_` + tag (spaces → `_`). Example for board `PROTOV2`, servo `Servo 1`:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `…_Servo_1_POSITION` | `0` | Target position (drives the servo; same value the display shows) |
+| `…_Servo_1_MIN` | `0` | Lower end of the input range for mapping |
+| `…_Servo_1_MAX` | `180` | Upper end of the input range for mapping |
+| `…_Servo_1_MAXROTATION` | `100` | Max rotation in percent (scales the 0–180° output) |
+
+Mapping matches MobiFlight Connector: the position is scaled from `MIN`…`MAX` into the servo output range, limited by
+`MAXROTATION`.
+
+Writing `POSITION` updates the display and the hardware. Changing the display value through programming updates
+`POSITION` as well.

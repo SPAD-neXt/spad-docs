@@ -1,0 +1,46 @@
+---
+description: MobiFlight steppers in SPAD.neXt – display programming and LOCAL variables
+title: "Steppers"
+sidebar_position: 8
+---
+
+# Steppers
+
+A stepper has no press / release events. In SPAD.neXt it appears as a small **display** that shows the current
+position. Drive it with display events (**Change Display Row** / display mode), or with **LOCAL** variables.
+
+For the overview see [MobiFlight](./README.mdx).
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| Stepper position | Display value events, or `…_POSITION` |
+| Input / output revolution | `…_INPUTREV`, `…_OUTPUTREV` |
+| Compass mode | `…_COMPASSMODE` |
+| Speed / acceleration | `…_SPEED`, `…_ACCELERATION` |
+| Set zero / home | `…_SETZERO`, `…_HOME` (write a non-zero value; they reset to `0`) |
+
+## On the device page
+
+Select the stepper control. The programming pane shows the stepper name (for example **Stepper_1**). **Add Event**
+offers display entries (same idea as LCD / LED module / servo), not button events.
+
+## Variables
+
+Prefix: `LOCAL:MobiFlight_<BoardName>_` + tag. Example for board `PROTOV2`, stepper `Stepper 1`:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `…_Stepper_1_POSITION` | `0` | Target position in **input** units (shown on the display) |
+| `…_Stepper_1_INPUTREV` | `1000` | Input steps per revolution (must be &gt; 0) |
+| `…_Stepper_1_OUTPUTREV` | from board profile | Output steps per revolution (must be &gt; 0) |
+| `…_Stepper_1_COMPASSMODE` | `0` | `0` = off, non-zero = compass-style shortest path |
+| `…_Stepper_1_SPEED` | `0` | Speed; sent when &gt; 0 (with acceleration) |
+| `…_Stepper_1_ACCELERATION` | `0` | Acceleration; sent when &gt; 0 (with speed) |
+| `…_Stepper_1_SETZERO` | `0` | Write non-zero to set zero on the board; returns to `0` |
+| `…_Stepper_1_HOME` | `0` | Write non-zero to home / reset stepper; returns to `0` |
+
+`OUTPUTREV` is initialized from the stepper profile id stored on the board (same presets as MobiFlight Connector).
+You can override it with the variable.
+
+Position mapping: output steps ≈ `POSITION / INPUTREV * OUTPUTREV`. Writing `POSITION` updates the display and moves
+the motor. Display programming and `POSITION` stay in sync.

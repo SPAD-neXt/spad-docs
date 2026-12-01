@@ -1,0 +1,80 @@
+---
+description: MobiFlight boards in SPAD.neXt – connection, device page, naming and how it differs from MobiFlight Connector
+title: "MobiFlight"
+---
+
+# MobiFlight
+
+SPAD.neXt talks to MobiFlight boards that run the standard MobiFlight firmware. The board sends its device list
+(buttons, encoders, LEDs, displays, servos, steppers, …) when it connects. SPAD.neXt builds the device page from that
+list.
+
+You do **not** need MobiFlight Connector for day-to-day use. Close Connector (and anything else that opens the same
+COM port) before you start SPAD.neXt.
+
+:::info
+Boards that need a custom **mfmc** configuration are not covered here. Custom devices on the board are not supported
+in SPAD.neXt yet.
+:::
+
+| Topic | Page |
+| --- | --- |
+| Buttons, input shift registers, multiplexers | [Buttons & digital inputs](./buttons-inputs.mdx) |
+| Encoders | [Encoders](./encoders.mdx) |
+| Analog inputs (potentiometers) | [Analog inputs](./analog-inputs.mdx) |
+| Single LEDs and shift-register outputs | [LEDs & outputs](./leds-outputs.mdx) |
+| MAX7219 / TM1637 modules | [LED modules](./led-modules.mdx) |
+| LCD (I²C) | [LCD displays](./lcd-displays.mdx) |
+| Servos | [Servos](./servos.mdx) |
+| Steppers | [Steppers](./steppers.mdx) |
+
+## Coming from MobiFlight Connector
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| Project / config file in Connector | Config lives on the board; SPAD.neXt reads it when the board connects |
+| Input config → sim event | Device page → select the control → **Add Event** (same as other SPAD.neXt devices) |
+| Output config → LED / display / servo / stepper | LED events, **display value** events, or device **LOCAL** variables (see the pages above) |
+| Connector must run next to the sim | Only SPAD.neXt; Connector must not hold the COM port |
+| Output “value” fields in Connector | Displays and servos/steppers use SPAD.neXt display programming; mapping options are variables |
+
+## Connection
+
+1. Flash the board with MobiFlight firmware and configure the devices on the board as usual (Connector or your usual
+   workflow is fine for that one-time setup).
+2. In SPAD.neXt, add or open the serial port that belongs to the board and set the protocol to **MobiFlight**.
+3. For port options (speed, DTR, RTS/CTS, wakeup time) see [Serial (COM) Devices](../serial-com-devices.mdx).
+4. After a successful connect, the board appears in the panel list under its firmware name (for example
+   **MF PROTOBOARD V2**).
+
+**Virtual Power** on the device page follows the SPAD.neXt virtual power: when it is off, outputs are driven dark /
+inactive where the firmware supports that.
+
+## The device page
+
+All controls from the board config appear on one device page. Click a control to program it. There is no separate
+“MobiFlight project” UI inside SPAD.neXt.
+
+## Names
+
+Element tags come from the **names** on the board. Spaces become underscores (`Button 3` → `Button_3`). Shift-register
+and multiplexer channels get a channel suffix (`ShiftRegister_1:0`, `Multiplexer_1-1:3`).
+
+## Variables
+
+Device variables start with `LOCAL:MobiFlight_`, then the **board name** from the firmware, then `_`, then the
+element key. Example for a board named `PROTOV2` and a stepper named `Stepper 1`:
+
+`LOCAL:MobiFlight_PROTOV2_Stepper_1_POSITION`
+
+Use **Data Monitor** → **View Cache** (and a filter such as `MobiFlight`) to see the live names for your board. The
+exact board segment depends on the name the firmware reports.
+
+Common variables on every board:
+
+| Variable (suffix after the board prefix) | Purpose |
+| --- | --- |
+| `DEVICE_POWER` | Virtual power state of the device |
+
+Output-related variables are listed on the pages for [LEDs & outputs](./leds-outputs.mdx),
+[Servos](./servos.mdx) and [Steppers](./steppers.mdx).

@@ -1,0 +1,23 @@
+---
+description: MobiFlight MAX7219 / TM1637 LED modules in SPAD.neXt
+title: "LED modules"
+sidebar_position: 5
+---
+
+# LED modules
+
+7-segment (and similar) modules appear as **displays** on the device page. You program them with display events
+(**Change Display Row**, display mode, and related options under **Add Event**).
+
+For the overview see [MobiFlight](./README.mdx).
+
+| In MobiFlight Connector | In SPAD.neXt |
+| --- | --- |
+| LED module output string / value | Display value events on that display |
+| Digit mask / brightness options | Display options and event parameters (mask where supported) |
+
+Supported module types from the board config include MAX72xx and TM1637 (4- and 6-digit). Several modules on one
+device get tags `Name`, or `Name:0`, `Name:1`, … when more than one submodule is present.
+
+Write the text you want on the module with a **Change Display Row** (or equivalent display-value) action, the same way
+as for other SPAD.neXt displays.
