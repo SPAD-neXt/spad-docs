@@ -31,6 +31,7 @@ The options on this page are new in SPAD.neXt 27. Earlier versions ignore them.
 | `UI.DISPLAY_TYPE` = `2` | display | Shows the CDU screen the device logic draws |
 | `UI.DISPLAY_TYPE` = `1` with `FOREGROUND`, `BACKGROUND` | display | Colours of a seven segment display |
 | `Font` | display, LED text plate | `LCDFONT` or `CDUFONT`, or a font installed on the computer |
+| `UI.INPUTTYPE` = `LABEL` with `UI.INACTIVE` | input | A fixed caption printed on the panel image |
 | `UI.ROTATE`, `FONTWEIGHT` | LED text plate | Turns the text of a text plate LED, makes it bold or normal |
 | `UI.HIDE` = `0` | input, LED | Shows an element that `HIDDEN` hides, for example the LED of a button drawn on a panel image |
 
@@ -185,6 +186,25 @@ An input of the inheriting file with the same tag is merged onto the inherited o
 ## Font
 
 **`Font`** (display, LED text plate, label) is `LCDFONT` (the LED font) or `CDUFONT`, or the name of a font installed on the computer, for example `Courier New`.
+
+## Caption on the panel image
+
+An input with **`UI.INPUTTYPE`** `LABEL` and **`UI.INACTIVE`** `1` is a fixed caption, for example the text on a button of a panel image. The text is centred over the whole width of the element and does not wrap.
+
+- **`LABEL`**: the text.
+- **`FOREGROUND`**, **`Fontsize`**, **`Font`**, **`FONTWEIGHT`** (`Bold` by default, or `Normal`).
+
+```xml
+<Input Type="UI" Tag="I_WXR_LABEL" Width="38" Height="26" Left="7" Top="170">
+  <Option Key="UI.INPUTTYPE" Value="LABEL"/>
+  <Option Key="LABEL" Value="WXR"/>
+  <Option Key="FOREGROUND" Value="White"/>
+  <Option Key="Fontsize" Value="14"/>
+  <Option Key="Font" Value="Courier New"/>
+  <Option Key="FONTWEIGHT" Value="Normal"/>
+  <Option Key="UI.INACTIVE" Value="1"/>
+</Input>
+```
 
 ## CDU screen
 
