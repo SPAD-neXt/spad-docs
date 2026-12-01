@@ -29,6 +29,8 @@ The options on this page are new in SPAD.neXt 27. Earlier versions ignore them.
 | `CUSTOM_TYPE` = `CANVAS` | input, LED, picture | Draws the element as a canvas of images (`BEHAVIOR`, `IMG_<state>`) |
 | `CUSTOM_TYPE` = `SLIDER` | picture | A slider that shows and writes a device variable |
 | `UI.DISPLAY_TYPE` = `2` | display | Shows the CDU screen the device logic draws |
+| `UI.DISPLAY_TYPE` = `1` with `FOREGROUND`, `BACKGROUND` | display | Colours of a seven segment display |
+| `Font` | display, LED text plate | `LCDFONT` or `CDUFONT`, or a font installed on the computer |
 | `UI.ROTATE`, `FONTWEIGHT` | LED text plate | Turns the text of a text plate LED, makes it bold or normal |
 | `UI.HIDE` = `0` | input, LED | Shows an element that `HIDDEN` hides, for example the LED of a button drawn on a panel image |
 
@@ -163,6 +165,26 @@ An input of the inheriting file with the same tag is merged onto the inherited o
   <Option Key="TICK" Value="16" />
 </Input>
 ```
+
+## Seven segment display
+
+**`UI.DISPLAY_TYPE` `1`** (display with one row) draws the value as seven segment digits, **`LENGTH`** digits high as the element. The digits disappear while the device is off (virtual power).
+
+- **`FOREGROUND`**: colour of the lit segments (default yellow).
+- **`BACKGROUND`**: fills the display, for example `Transparent` over a panel image (default dark grey).
+
+```xml
+<Input Type="DISPLAY" Tag="D_HDG" Inherit="SPAD_DISPLAY" Width="60" Height="32" Left="466" Top="27">
+  <Option Key="LENGTH" Value="3"/>
+  <Option Key="UI.DISPLAY_TYPE" Value="1"/>
+  <Option Key="FOREGROUND" Value="SandyBrown"/>
+  <Option Key="BACKGROUND" Value="Transparent"/>
+</Input>
+```
+
+## Font
+
+**`Font`** (display, LED text plate, label) is `LCDFONT` (the LED font) or `CDUFONT`, or the name of a font installed on the computer, for example `Courier New`.
 
 ## CDU screen
 
