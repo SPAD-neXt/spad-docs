@@ -77,7 +77,8 @@ Where the skill and the points below differ, the points below apply:
   by the workflow `auto-merge.yml` (squash) as soon as `build` is green. Finish proof and review before you open it,
   do not merge it by hand, and stay until GitHub reports it as merged.
 - **Every other pull request** (`src/`, `scripts/`, configuration, workflows, `static/admin/`, this file) you merge
-  yourself with a merge commit when the merge gate of the skill passes.
+  yourself with a merge commit when the merge gate of the skill passes. The workflow tells you: when it does not
+  merge, it leaves the comment "Not auto-merged" with the reason on the pull request.
 - **After the merge:** open the changed pages on the published preview site and check them. Name them in your report.
 - Full send ends at `preview`. It gives no permission for `main`.
 
