@@ -34,6 +34,8 @@ The options on this page are new in SPAD.neXt 27. Earlier versions ignore them.
 | `UI.INPUTTYPE` = `LABEL` with `UI.INACTIVE` | input | A fixed caption printed on the panel image |
 | `UI.ROTATE`, `FONTWEIGHT` | LED text plate | Turns the text of a text plate LED, makes it bold or normal |
 | `UI.HIDE` = `0` | input, LED | Shows an element that `HIDDEN` hides, for example the LED of a button drawn on a panel image |
+| `UI.DeviceMenuRoot` | device | Menu group of the device page |
+| `UI.DeviceProfileSettingsRoot` | device | Turns on "Profile settings" for the device |
 
 ## Groups
 
@@ -253,4 +255,20 @@ A LED with **`UI.FACE`** `2` is a text plate: its **`LABEL`** in **`FOREGROUND.O
   <Option Key="IMG_OFF.OPACITY" Value="0"/>
   <Option Key="UI.HIDE" Value="0"/>
 </Input>
+```
+
+## Menu group
+
+**`UI.DeviceMenuRoot`** puts the device page into a menu group of the main window, for example `panels` or `controls`. Without it the page goes to the group of the device type. The device can also set it when it answers on connect; the page then moves to the new group.
+
+```xml
+<Option Key="UI.DeviceMenuRoot" Value="panels"/>
+```
+
+## Profile settings
+
+**`UI.DeviceProfileSettingsRoot`** turns on "Profile settings" in the settings menu of the device page. The dialog lists the device settings whose key starts with this value and that a device can override, for example the colour map of a CDU (`ColorMap.`). The values are stored for this device in each profile, so every profile can map the colours differently.
+
+```xml
+<Option Key="UI.DeviceProfileSettingsRoot" Value="ColorMap."/>
 ```
